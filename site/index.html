@@ -1,287 +1,295 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>iConnectSEM | Inter-University Sports Medicine Education</title>
   <meta name="description" content="Free online sports medicine lectures, an annual conference and a national network for medical and physiotherapy students." />
   <link rel="canonical" href="https://iconnectsem.com/" />
-  <meta name="theme-color" content="#1B3252" />
+  <meta name="theme-color" content="#0A0A0B" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="iConnectSEM" />
   <meta property="og:title" content="iConnectSEM | Inter-University Sports Medicine Education" />
   <meta property="og:description" content="Free online sports medicine lectures, an annual conference and a national network for medical and physiotherapy students." />
   <meta property="og:url" content="https://iconnectsem.com/" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta property="og:image" content="https://iconnectsem.com/img/hero.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles.css" />
+  <script>document.documentElement.classList.replace("no-js","js")</script>
 </head>
-<body class="bg-canvas text-ink font-sans antialiased selection:bg-powder selection:text-ink">
+<body>
 
-<header class="sticky top-0 z-40 glass-header border-b border-skyline/60">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <div class="flex items-center justify-between h-16 md:h-[72px] gap-4">
-      <a href="/" class="flex items-center gap-3 shrink-0" aria-label="iConnectSEM home">
-        <svg class="w-9 h-9 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="1.5" y="1.5" width="41" height="41" rx="12" fill="#EDF4FC" stroke="#C8DFF6" stroke-width="1.5"/>
-  <circle cx="15.5" cy="15" r="1.75" fill="#5B8EC9"/>
-  <path d="M15.5 19.5V28.5" stroke="#1B3252" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M30.5 18.2C29.2 16.4 27.1 15.3 24.8 15.5C21.2 15.8 19.2 18.8 19.2 22C19.2 25.2 21.2 28.2 24.8 28.5C27.1 28.7 29.2 27.6 30.5 25.8" stroke="#1B3252" stroke-width="2.2" stroke-linecap="round"/>
-</svg>
-        <span class="leading-none">
-          <span class="block text-lg font-bold tracking-tight text-ink">iConnect<span class="text-cornflower font-semibold">SEM</span></span>
-          <span class="hidden sm:block text-[9px] font-semibold tracking-[0.24em] text-muted uppercase mt-1">Connect · Learn · Inspire</span>
-        </span>
-      </a>
-      <nav class="hidden md:flex items-center gap-9" aria-label="Main"><a href="/lectures/" class="nav-link">Lectures</a><a href="/conference/" class="nav-link">Conference</a><a href="/network/" class="nav-link">Network</a></nav>
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" data-action="vault" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-skyline bg-white hover:bg-mist text-ink text-xs sm:text-sm font-semibold transition" aria-label="Open My Vault">
-          <svg class="w-4 h-4 text-cornflower" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
-          <span class="hidden sm:inline">My Vault</span>
-          <span data-vault-count class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-brandNavy text-white text-[10px] font-bold">0</span>
-        </button>
-        <button type="button" data-action="join" data-tab="student" class="whitespace-nowrap px-3.5 sm:px-5 py-2 rounded-full bg-brandNavy hover:bg-cornflowerHover text-white text-xs sm:text-sm font-semibold shadow-soft transition">Join free</button>
-        <button type="button" data-action="menu" class="md:hidden w-9 h-9 rounded-full border border-skyline bg-white flex items-center justify-center" aria-label="Menu">
-          <svg class="w-4 h-4 text-ink pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+<header class="site-header" id="site-header">
+  <div class="wrap h-[72px] md:h-20 flex items-center justify-between gap-6">
+    <a href="/" aria-label="iConnectSEM home" class="shrink-0"><span class="brand"><span class="brand-row"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5 L4.5 24.5 A15 15 0 0 0 27.5 24.5 Z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 19.5 A9 9 0 0 0 22.5 19.5" stroke="#6EA8FF" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="5" r="2.4" fill="#6EA8FF"/></svg><span class="brand-word">iConnect<b>SEM</b></span></span><span class="brand-tag" aria-hidden="true"><span>Connect</span><span>·</span><span>Learn</span><span>·</span><span>Inspire</span></span></span></a>
+    <nav class="hidden md:flex items-center gap-10" aria-label="Main"><a href="/lectures/" class="nav-link">Lectures</a><a href="/conference/" class="nav-link">Conference</a><a href="/network/" class="nav-link">Network</a></nav>
+    <div class="flex items-center gap-2.5">
+      <button type="button" data-action="vault" class="btn btn-sm border border-white/15 text-paper hover:bg-white/10" aria-label="Open My Vault">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg><span class="hidden sm:inline">My Vault</span><span data-vault-count class="min-w-[18px] h-[18px] px-1 rounded-full bg-white/15 text-[10px] font-bold flex items-center justify-center">0</span>
+      </button>
+      <button type="button" data-action="join" data-tab="student" class="btn btn-sm bg-paper text-night hover:bg-white">Join free</button>
+      <button type="button" data-action="menu" class="md:hidden icon-btn w-9 h-9" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
+      </button>
     </div>
-    <nav id="mobile-nav" class="hidden md:hidden pb-4 space-y-1" aria-label="Mobile"><a href="/lectures/" class="block px-3 py-3 rounded-xl text-base font-medium text-steel hover:bg-mist">Lectures</a><a href="/conference/" class="block px-3 py-3 rounded-xl text-base font-medium text-steel hover:bg-mist">Conference</a><a href="/network/" class="block px-3 py-3 rounded-xl text-base font-medium text-steel hover:bg-mist">Network</a></nav>
   </div>
+  <nav id="mobile-nav" class="hidden md:hidden wrap pb-6 bg-night" aria-label="Mobile"><a href="/lectures/" class="block py-4 border-b border-white/10 font-display text-2xl text-mute">Lectures</a><a href="/conference/" class="block py-4 border-b border-white/10 font-display text-2xl text-mute">Conference</a><a href="/network/" class="block py-4 border-b border-white/10 font-display text-2xl text-mute">Network</a></nav>
 </header>
 <main>
 
-<section class="hero-wash border-b border-skyline/60">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-24">
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <div class="lg:col-span-7">
-        <div class="eyebrow">Inter-university sports medicine education</div>
-        <h1 class="mt-5 font-serif text-[2.6rem] sm:text-5xl lg:text-[3.6rem] text-ink leading-[1.08] tracking-tight">
-          Specialist sports medicine teaching, <span class="italic text-cornflowerHover">shared across universities.</span>
-        </h1>
-        <p class="mt-6 text-base sm:text-lg text-steel leading-relaxed max-w-xl">
-          Free online lectures, an annual conference and a national student network, connecting medical and physiotherapy students with clinicians working in elite sport, academic medicine and the NHS.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="/lectures/" class="btn-primary">Explore lectures <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
-          <button type="button" data-action="join" data-tab="student" class="btn-secondary">Join free</button>
-        </div>
-      </div>
-      <div class="lg:col-span-5">
-        <div class="rounded-3xl bg-white border border-skyline shadow-soft-lg overflow-hidden">
-          <div class="relative h-48 bg-gradient-to-br from-mist via-powder/70 to-mist flex items-center justify-center overflow-hidden">
-            <svg class="absolute inset-0 w-full h-full waveform-drift" viewBox="0 0 440 200" fill="none" aria-hidden="true">
-              <path d="M220 14 L52 200 Q220 230 388 200 Z" fill="#DCEBFA" fill-opacity="0.55"/>
-              <path d="M90 130 Q220 88 350 130" stroke="#5B8EC9" stroke-opacity="0.45" stroke-width="1.5"/>
-              <path d="M72 158 Q220 116 368 158" stroke="#5B8EC9" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <path d="M120 100 Q220 70 320 100" stroke="#1B3252" stroke-opacity="0.2" stroke-width="1.2"/>
-            </svg>
-            <button type="button" data-action="play" data-id="1" aria-label="Open Session 01" class="relative w-14 h-14 rounded-full bg-brandNavy hover:bg-cornflowerHover text-white flex items-center justify-center shadow-soft-lg transition-transform hover:scale-105">
-              <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-          </div>
-          <div class="p-7">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold uppercase tracking-[0.16em] text-cornflower">Inaugural lecture</span>
-              <span class="text-muted">60 min</span>
-            </div>
-            <h2 class="mt-2 font-serif text-2xl text-ink">Shoulder Overuse Injuries — Part I</h2>
-            <p class="mt-1.5 text-sm text-steel">Rotator cuff pathology, impingement and tendinopathy.</p>
-            <div class="mt-5 flex gap-2.5">
-              <button type="button" data-action="play" data-id="1" class="flex-1 py-2.5 rounded-full bg-mist hover:bg-powder border border-skyline text-ink text-sm font-semibold transition">Open lecture</button>
-              <button type="button" data-action="save" data-id="1" data-save-btn="1" class="save-btn py-2.5 px-4 rounded-full border border-skyline bg-white text-steel hover:bg-mist text-sm font-semibold transition">Save</button>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="hero min-h-[78vh] flex items-end">
+  <div class="hero-media"><img src="/img/hero.webp" alt="" fetchpriority="high" decoding="async" /></div>
+  <div class="hero-shade"></div>
+  <div class="wrap relative w-full pt-40 pb-16 sm:pb-24">
+    <div class="kicker" data-reveal>Inter-university sports medicine education</div>
+    <h1 class="display mt-5 text-[2.8rem] sm:text-7xl lg:text-[5.4rem] max-w-4xl" data-reveal style="--d:80ms">Specialist sports medicine teaching, shared across universities.</h1>
+    <p class="lead mt-6 max-w-xl" data-reveal style="--d:160ms">Free online lectures, an annual conference and a national network connecting students with clinicians from elite sport, academic medicine and the NHS.</p>
+    <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--d:240ms">
+      <button type="button" data-action="play" data-id="1" class="btn-light"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch Session 01</button>
+      <button type="button" data-action="join" data-tab="student" class="btn-ghost">Join free</button>
+    </div>
+    <dl class="mt-16 grid grid-cols-3 max-w-xl border-t border-white/15 pt-6" data-reveal style="--d:320ms">
+      <div><dt class="text-xs text-mute">Lectures a year</dt><dd class="mt-1 font-display text-2xl font-semibold">6</dd></div>
+      <div><dt class="text-xs text-mute">Minutes each</dt><dd class="mt-1 font-display text-2xl font-semibold">60</dd></div>
+      <div><dt class="text-xs text-mute">Annual conference</dt><dd class="mt-1 font-display text-2xl font-semibold">1</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="py-24 sm:py-32">
+  <div class="wrap">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div><div class="kicker" data-reveal>The programme</div><h2 class="h2 mt-4 max-w-3xl" data-reveal style="--d:60ms">Three branches. One network.</h2></div></div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <a href="/lectures/" class="tile aspect-[4/5] p-7 sm:p-8 flex flex-col justify-end" data-reveal style="--d:0ms">
+      <div class="tile-media"><img src="/img/branch-lectures.webp" alt="" class="" decoding="async" loading=lazy /></div><div class="tile-shade"></div>
+      <span class="font-mono text-xs text-mute">01</span>
+      <h3 class="mt-3 font-display font-semibold text-4xl tracking-tight">Lectures</h3>
+      <p class="mt-3 text-[15px] text-paper/75 leading-relaxed max-w-sm">Six 60-minute online sessions a year, built around real clinical and imaging cases.</p>
+      <span class="tile-arrow mt-6">Explore <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+    </a>
+      <a href="/conference/" class="tile aspect-[4/5] p-7 sm:p-8 flex flex-col justify-end" data-reveal style="--d:120ms">
+      <div class="tile-media"><img src="/img/branch-conference.webp" alt="" class="" decoding="async" loading=lazy /></div><div class="tile-shade"></div>
+      <span class="font-mono text-xs text-mute">02</span>
+      <h3 class="mt-3 font-display font-semibold text-4xl tracking-tight">Conference</h3>
+      <p class="mt-3 text-[15px] text-paper/75 leading-relaxed max-w-sm">An annual in-person meeting with keynotes, live ultrasound and practical workshops.</p>
+      <span class="tile-arrow mt-6">Explore <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+    </a>
+      <a href="/network/" class="tile aspect-[4/5] p-7 sm:p-8 flex flex-col justify-end" data-reveal style="--d:240ms">
+      <div class="tile-media"><img src="/img/branch-network.webp" alt="" class="" decoding="async" loading=lazy /></div><div class="tile-shade"></div>
+      <span class="font-mono text-xs text-mute">03</span>
+      <h3 class="mt-3 font-display font-semibold text-4xl tracking-tight">Network</h3>
+      <p class="mt-3 text-[15px] text-paper/75 leading-relaxed max-w-sm">Student representatives across UK universities, working with a multidisciplinary faculty.</p>
+      <span class="tile-arrow mt-6">Explore <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+    </a>
     </div>
   </div>
 </section>
 
-<section class="py-20 sm:py-28 bg-white">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <div class="max-w-2xl mb-10">
-      <div class="eyebrow">The programme</div>
-      <h2 class="mt-3 font-serif text-3xl sm:text-4xl text-ink leading-tight">Three ways to take part</h2>
-      <p class="mt-3 text-base text-steel leading-relaxed">iConnectSEM is built around three branches. Each is open to medical and physiotherapy students at any participating university.</p>
-    </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <a href="/lectures/" class="branch-card group">
-        <span class="branch-num">01</span>
-        <h3 class="font-serif text-3xl text-ink">Lectures</h3>
-        <p class="text-[15px] text-steel leading-relaxed">Six 60-minute online sessions a year, every two months. Each combines anatomy, examination, imaging and rehabilitation with interactive MRI and ultrasound cases.</p>
-        <span class="branch-link">View the lecture programme <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></span>
-      </a>
-      <a href="/conference/" class="branch-card group">
-        <span class="branch-num">02</span>
-        <h3 class="font-serif text-3xl text-ink">Conference</h3>
-        <p class="text-[15px] text-steel leading-relaxed">An annual in-person meeting with keynote lectures, live ultrasound demonstrations, practical workshops and student research presentations.</p>
-        <span class="branch-link">See the conference <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></span>
-      </a>
-      <a href="/network/" class="branch-card group">
-        <span class="branch-num">03</span>
-        <h3 class="font-serif text-3xl text-ink">Network</h3>
-        <p class="text-[15px] text-steel leading-relaxed">Student representatives at universities across the UK, working with a multidisciplinary specialist faculty to build a national sports medicine community.</p>
-        <span class="branch-link">Meet the network <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></span>
-      </a>
-    </div>
+<section class="pb-24 sm:pb-32">
+  <div class="wrap">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div><div class="kicker" data-reveal>Year one curriculum</div><h2 class="h2 mt-4 max-w-3xl" data-reveal style="--d:60ms">Overuse injuries, joint by joint.</h2></div><div class="hidden md:flex gap-2" data-reveal><button type="button" class="icon-btn" data-action="rail" data-dir="-1" aria-label="Previous">←</button><button type="button" class="icon-btn" data-action="rail" data-dir="1" aria-label="Next">→</button></div></div>
   </div>
+  <div class="wrap !pr-0 md:!pr-12"><div id="rail" class="rail"><article class="poster" data-reveal style="--d:0ms">
+      <div class="poster-media"><img src="/img/session-1.webp" alt="" class="" decoding="async"  /></div><div class="poster-shade"></div>
+      <button type="button" class="poster-open" data-action="play" data-id="1" aria-label="Open Shoulder Overuse Injuries — Part I">
+        <span class="poster-play"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="kicker text-paper/70">Session 01 · 60 min</span>
+        <span class="mt-2 block font-display font-semibold text-xl sm:text-2xl leading-tight tracking-tight">Shoulder Overuse Injuries — Part I</span>
+        <span class="mt-2 block text-sm text-mute">Rotator cuff pathology, impingement and tendinopathy.</span>
+      </button>
+      <button type="button" class="save-btn" data-action="save" data-id="1" data-save-btn="1" aria-label="Save Shoulder Overuse Injuries — Part I"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg></button>
+    </article><article class="poster" data-reveal style="--d:80ms">
+      <div class="poster-media"><img src="/img/session-2.webp" alt="" class="" decoding="async"  /></div><div class="poster-shade"></div>
+      <button type="button" class="poster-open" data-action="play" data-id="2" aria-label="Open Shoulder Overuse Injuries — Part II">
+        <span class="poster-play"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="kicker text-paper/70">Session 02 · 60 min</span>
+        <span class="mt-2 block font-display font-semibold text-xl sm:text-2xl leading-tight tracking-tight">Shoulder Overuse Injuries — Part II</span>
+        <span class="mt-2 block text-sm text-mute">Instability, labral pathology and the overhead athlete.</span>
+      </button>
+      <button type="button" class="save-btn" data-action="save" data-id="2" data-save-btn="2" aria-label="Save Shoulder Overuse Injuries — Part II"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg></button>
+    </article><article class="poster" data-reveal style="--d:160ms">
+      <div class="poster-media"><img src="/img/session-3.webp" alt="" class="" decoding="async"  /></div><div class="poster-shade"></div>
+      <button type="button" class="poster-open" data-action="play" data-id="3" aria-label="Open Elbow Overuse Injuries">
+        <span class="poster-play"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="kicker text-paper/70">Session 03 · 60 min</span>
+        <span class="mt-2 block font-display font-semibold text-xl sm:text-2xl leading-tight tracking-tight">Elbow Overuse Injuries</span>
+        <span class="mt-2 block text-sm text-mute">Tendinopathy, ligament injuries and nerve entrapment.</span>
+      </button>
+      <button type="button" class="save-btn" data-action="save" data-id="3" data-save-btn="3" aria-label="Save Elbow Overuse Injuries"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg></button>
+    </article><article class="poster" data-reveal style="--d:240ms">
+      <div class="poster-media"><img src="/img/session-4.webp" alt="" class="" decoding="async"  /></div><div class="poster-shade"></div>
+      <button type="button" class="poster-open" data-action="play" data-id="4" aria-label="Open Wrist and Hand Overuse Injuries">
+        <span class="poster-play"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="kicker text-paper/70">Session 04 · 60 min</span>
+        <span class="mt-2 block font-display font-semibold text-xl sm:text-2xl leading-tight tracking-tight">Wrist and Hand Overuse Injuries</span>
+        <span class="mt-2 block text-sm text-mute">TFCC, carpal instability and tendon pathology.</span>
+      </button>
+      <button type="button" class="save-btn" data-action="save" data-id="4" data-save-btn="4" aria-label="Save Wrist and Hand Overuse Injuries"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg></button>
+    </article><article class="poster" data-reveal style="--d:320ms">
+      <div class="poster-media"><img src="/img/session-5.webp" alt="" class="" decoding="async"  /></div><div class="poster-shade"></div>
+      <button type="button" class="poster-open" data-action="play" data-id="5" aria-label="Open Knee Overuse Injuries">
+        <span class="poster-play"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="kicker text-paper/70">Session 05 · 60 min</span>
+        <span class="mt-2 block font-display font-semibold text-xl sm:text-2xl leading-tight tracking-tight">Knee Overuse Injuries</span>
+        <span class="mt-2 block text-sm text-mute">Patellofemoral pathology, tendinopathy and bone stress.</span>
+      </button>
+      <button type="button" class="save-btn" data-action="save" data-id="5" data-save-btn="5" aria-label="Save Knee Overuse Injuries"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg></button>
+    </article><article class="poster" data-reveal style="--d:400ms">
+      <div class="poster-media"><img src="/img/session-6.webp" alt="" class="" decoding="async"  /></div><div class="poster-shade"></div>
+      <button type="button" class="poster-open" data-action="play" data-id="6" aria-label="Open Thigh and Groin Overuse Injuries">
+        <span class="poster-play"><svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="kicker text-paper/70">Session 06 · 60 min</span>
+        <span class="mt-2 block font-display font-semibold text-xl sm:text-2xl leading-tight tracking-tight">Thigh and Groin Overuse Injuries</span>
+        <span class="mt-2 block text-sm text-mute">Muscle injuries, adductor pathology and athletic groin pain.</span>
+      </button>
+      <button type="button" class="save-btn" data-action="save" data-id="6" data-save-btn="6" aria-label="Save Thigh and Groin Overuse Injuries"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg></button>
+    </article></div></div>
 </section>
 
-<section class="py-20 sm:py-28 bg-canvas border-y border-skyline/60">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
+<section class="py-24 sm:py-32 border-t border-white/10">
+  <div class="wrap grid lg:grid-cols-12 gap-14">
     <div class="lg:col-span-5">
-      <div class="eyebrow">Why iConnectSEM</div>
-      <h2 class="mt-3 font-serif text-3xl sm:text-4xl text-ink leading-tight">Bridging undergraduate education and specialist practice</h2>
-      <p class="mt-4 text-base text-steel leading-relaxed">High-quality specialist teaching should not depend on which university you attend or where you live. Every lecture is delivered jointly by clinicians from across the multidisciplinary team.</p>
+      <div class="kicker" data-reveal>Every session</div>
+      <h2 class="h2 mt-4" data-reveal style="--d:60ms">Sixty minutes. One clear structure.</h2>
+      <p class="lead mt-5" data-reveal style="--d:120ms">Taught jointly by sports physicians, radiologists, orthopaedic surgeons or specialist physiotherapists, with two to three interactive MRI or ultrasound cases in every lecture.</p>
     </div>
-    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
-      <div class="p-7 rounded-3xl bg-white border border-skyline/80">
-        <h3 class="font-serif text-xl text-ink mb-4">For students</h3>
-        <ul class="space-y-3 text-sm sm:text-[15px] text-steel leading-relaxed "><li class="flex gap-3"><span class="dot"></span><span>Direct access to experienced specialist clinicians</span></li><li class="flex gap-3"><span class="dot"></span><span>Stronger MRI and ultrasound interpretation</span></li><li class="flex gap-3"><span class="dot"></span><span>Clinical reasoning, rehabilitation and return-to-play decisions</span></li><li class="flex gap-3"><span class="dot"></span><span>Mentorship, research and presentation opportunities</span></li><li class="flex gap-3"><span class="dot"></span><span>Certificates of participation</span></li></ul>
-      </div>
-      <div class="p-7 rounded-3xl bg-white border border-skyline/80">
-        <h3 class="font-serif text-xl text-ink mb-4">For faculty</h3>
-        <ul class="space-y-3 text-sm sm:text-[15px] text-steel leading-relaxed "><li class="flex gap-3"><span class="dot"></span><span>A professional profile and recognition of teaching</span></li><li class="flex gap-3"><span class="dot"></span><span>A national educational presence</span></li><li class="flex gap-3"><span class="dot"></span><span>Attendance data and student feedback</span></li><li class="flex gap-3"><span class="dot"></span><span>Supporting evidence for appraisal</span></li><li class="flex gap-3"><span class="dot"></span><span>Collaboration across specialties</span></li></ul>
-      </div>
+    <ol class="lg:col-span-7 rule-list" data-reveal style="--d:120ms"><li class="grid grid-cols-[5.5rem_1fr] gap-6 items-baseline"><span class="font-mono text-sm text-accent">00–05′</span><span>Introduction and learning objectives</span></li><li class="grid grid-cols-[5.5rem_1fr] gap-6 items-baseline"><span class="font-mono text-sm text-accent">05–15′</span><span>Anatomy and biomechanics</span></li><li class="grid grid-cols-[5.5rem_1fr] gap-6 items-baseline"><span class="font-mono text-sm text-accent">15–25′</span><span>Clinical presentation and examination</span></li><li class="grid grid-cols-[5.5rem_1fr] gap-6 items-baseline"><span class="font-mono text-sm text-accent">25–35′</span><span>Imaging findings and interpretation</span></li><li class="grid grid-cols-[5.5rem_1fr] gap-6 items-baseline"><span class="font-mono text-sm text-accent">35–45′</span><span>Management, rehabilitation and return to play</span></li><li class="grid grid-cols-[5.5rem_1fr] gap-6 items-baseline"><span class="font-mono text-sm text-accent">45–55′</span><span>Interactive clinical and imaging cases</span></li><li class="grid grid-cols-[5.5rem_1fr] gap-6 items-baseline"><span class="font-mono text-sm text-accent">55–60′</span><span>Questions and key learning points</span></li></ol>
+  </div>
+</section>
+
+<section class="py-24 sm:py-32 border-t border-white/10">
+  <div class="wrap grid md:grid-cols-2 gap-14">
+    <div data-reveal>
+      <div class="kicker">For students</div>
+      <h3 class="mt-4 font-display font-semibold text-3xl tracking-tight">Learn from the people doing the work.</h3>
+      <ul class="rule-list mt-8"><li>Direct access to experienced specialist clinicians</li><li>Stronger MRI and ultrasound interpretation</li><li>Clinical reasoning, rehabilitation and return-to-play decisions</li><li>Mentorship and research opportunities</li><li>Certificates of participation</li></ul>
+    </div>
+    <div data-reveal style="--d:120ms">
+      <div class="kicker">For faculty</div>
+      <h3 class="mt-4 font-display font-semibold text-3xl tracking-tight">Teach nationally, from anywhere.</h3>
+      <ul class="rule-list mt-8"><li>A professional profile and recognition of teaching</li><li>A national educational presence</li><li>Attendance data and student feedback</li><li>Supporting evidence for appraisal</li><li>Collaboration across specialties</li></ul>
     </div>
   </div>
 </section>
 
-<section class="py-20 sm:py-24 bg-white">
-  <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
-    <h2 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">Bring iConnectSEM to your university</h2>
-    <p class="mt-4 text-base text-steel leading-relaxed max-w-2xl mx-auto">We welcome student representatives, specialist clinicians, educational organisations and partners. Get in touch to take part.</p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <button type="button" data-action="join" data-tab="university" class="btn-primary">Represent your university</button>
-      <a href="/network/" class="btn-secondary">About the network</a>
+<section class="relative overflow-hidden border-t border-white/10">
+  <div class="absolute inset-0 opacity-50"><img src="/img/branch-network.webp" alt="" class="w-full h-full object-cover" decoding="async" loading=lazy /></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-night via-night/80 to-night/40"></div>
+  <div class="wrap relative py-28 sm:py-36">
+    <h2 class="h2 max-w-2xl" data-reveal>Bring iConnectSEM to your university.</h2>
+    <p class="lead mt-5 max-w-lg" data-reveal style="--d:80ms">We welcome student representatives, specialist clinicians and partners.</p>
+    <div class="mt-9 flex flex-wrap gap-3" data-reveal style="--d:160ms">
+      <button type="button" data-action="join" data-tab="university" class="btn-light">Represent your university</button>
+      <a href="/network/" class="btn-ghost">About the network</a>
     </div>
   </div>
 </section>
 
 </main>
-<footer class="bg-white border-t border-skyline/70">
-  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-5 space-y-4">
-        <a href="/" class="flex items-center gap-3">
-          <svg class="w-9 h-9 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="1.5" y="1.5" width="41" height="41" rx="12" fill="#EDF4FC" stroke="#C8DFF6" stroke-width="1.5"/>
-  <circle cx="15.5" cy="15" r="1.75" fill="#5B8EC9"/>
-  <path d="M15.5 19.5V28.5" stroke="#1B3252" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M30.5 18.2C29.2 16.4 27.1 15.3 24.8 15.5C21.2 15.8 19.2 18.8 19.2 22C19.2 25.2 21.2 28.2 24.8 28.5C27.1 28.7 29.2 27.6 30.5 25.8" stroke="#1B3252" stroke-width="2.2" stroke-linecap="round"/>
-</svg>
-          <span class="text-lg font-bold tracking-tight text-ink">iConnect<span class="text-cornflower font-semibold">SEM</span></span>
-        </a>
-        <p class="text-sm text-steel leading-relaxed max-w-sm">An inter-university sports medicine education programme for medical and physiotherapy students.</p>
+<footer class="border-t border-white/10">
+  <div class="wrap py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5 space-y-5">
+        <a href="/" aria-label="iConnectSEM home"><span class="brand"><span class="brand-row"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5 L4.5 24.5 A15 15 0 0 0 27.5 24.5 Z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 19.5 A9 9 0 0 0 22.5 19.5" stroke="#6EA8FF" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="5" r="2.4" fill="#6EA8FF"/></svg><span class="brand-word">iConnect<b>SEM</b></span></span><span class="brand-tag" aria-hidden="true"><span>Connect</span><span>·</span><span>Learn</span><span>·</span><span>Inspire</span></span></span></a>
+        <p class="text-sm text-mute leading-relaxed max-w-xs">Inter-university sport and exercise medicine education for medical and physiotherapy students.</p>
       </div>
       <div class="md:col-span-3">
-        <div class="footer-head">Programme</div>
-        <ul class="mt-4 space-y-2.5 text-sm text-steel">
-          <li><a class="hover:text-ink" href="/lectures/">Lectures</a></li>
-          <li><a class="hover:text-ink" href="/conference/">Conference</a></li>
-          <li><a class="hover:text-ink" href="/network/">Network</a></li>
+        <div class="kicker">Programme</div>
+        <ul class="mt-5 space-y-3 text-sm text-paper/80">
+          <li><a class="hover:text-paper" href="/lectures/">Lectures</a></li>
+          <li><a class="hover:text-paper" href="/conference/">Conference</a></li>
+          <li><a class="hover:text-paper" href="/network/">Network</a></li>
         </ul>
       </div>
       <div class="md:col-span-4">
-        <div class="footer-head">Get involved</div>
-        <ul class="mt-4 space-y-2.5 text-sm text-steel">
-          <li><button type="button" data-action="join" data-tab="student" class="hover:text-ink">Join as a student</button></li>
-          <li><button type="button" data-action="join" data-tab="university" class="hover:text-ink">Represent your university</button></li>
-          <li><button type="button" data-action="vault" class="hover:text-ink">My Vault</button></li>
+        <div class="kicker">Get involved</div>
+        <ul class="mt-5 space-y-3 text-sm text-paper/80">
+          <li><button type="button" data-action="join" data-tab="student" class="hover:text-paper">Join as a student</button></li>
+          <li><button type="button" data-action="join" data-tab="university" class="hover:text-paper">Represent your university</button></li>
+          <li><button type="button" data-action="vault" class="hover:text-paper">My Vault</button></li>
         </ul>
       </div>
     </div>
-    <div class="mt-12 pt-6 border-t border-skyline/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-muted">
-      <p class="max-w-2xl leading-relaxed">iConnectSEM is a proposed programme. Faculty and partners are listed as proposed and subject to confirmation. All clinical images used in teaching are anonymised.</p>
+    <div class="mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-dim">
+      <p class="max-w-2xl leading-relaxed">iConnectSEM is a proposed programme. Faculty and partners are subject to confirmation. Clinical images used in teaching are anonymised; images on this site are illustrative.</p>
       <p class="shrink-0">© 2026 iConnectSEM</p>
     </div>
   </div>
 </footer>
 
-<!-- Lecture studio -->
-<div id="studio-modal" data-backdrop class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="studio-title">
-  <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-hidden shadow-soft-lg border border-skyline flex flex-col">
-    <div class="px-6 py-4 border-b border-skyline/70 flex items-center justify-between gap-4">
-      <div class="min-w-0">
-        <div id="studio-code" class="text-[11px] font-semibold tracking-[0.16em] uppercase text-cornflower"></div>
-        <h2 id="studio-title" class="font-serif text-xl sm:text-2xl text-ink truncate"></h2>
+<div id="studio-modal" class="layer" role="dialog" aria-modal="true" aria-labelledby="studio-title" data-backdrop>
+  <div class="layer-panel max-w-4xl max-h-[92vh] overflow-hidden flex flex-col">
+    <div class="relative aspect-video sm:aspect-[21/9] bg-night overflow-hidden shrink-0">
+      <img id="studio-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-40" />
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+      <button type="button" data-action="close-studio" class="icon-btn absolute top-4 right-4 bg-night/50 backdrop-blur" aria-label="Close">✕</button>
+      <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+        <div id="studio-code" class="kicker"></div>
+        <h2 id="studio-title" class="mt-2 font-display font-semibold text-2xl sm:text-4xl tracking-tight"></h2>
+        <div class="mt-5 flex items-center gap-4">
+          <button id="studio-play-btn" type="button" data-action="toggle-play" class="btn btn-sm bg-paper text-night hover:bg-white">▶ Play preview</button>
+          <span id="studio-chapter" class="text-sm text-mute truncate"></span>
+        </div>
+        <div class="mt-4 flex items-center gap-4">
+          <input id="studio-scrubber" type="range" min="0" max="60" value="0" class="flex-1 accent-[#6EA8FF] cursor-pointer" aria-label="Lecture position" />
+          <span id="studio-time" class="text-xs font-mono text-mute shrink-0">00:00 / 60:00</span>
+        </div>
       </div>
-      <button type="button" data-action="close-studio" class="icon-btn" aria-label="Close">✕</button>
     </div>
-    <div class="overflow-y-auto p-6 space-y-6">
-      <div class="rounded-2xl bg-brandNavy text-white overflow-hidden">
-        <div class="h-44 sm:h-52 flex flex-col items-center justify-center p-6 text-center gap-2">
-          <span id="studio-chapter" class="px-3 py-1 rounded-full bg-white/10 text-xs text-powder"></span>
-          <div id="studio-stage-title" class="font-serif text-xl sm:text-2xl"></div>
-          <div class="text-[11px] text-powder/70">Preview player · recordings are published after each live session</div>
-        </div>
-        <div class="bg-[#13253E] px-5 py-3.5 space-y-2.5">
-          <input id="studio-scrubber" type="range" min="0" max="60" value="0" class="w-full accent-[#A8CCF0] cursor-pointer" aria-label="Lecture position" />
-          <div class="flex items-center justify-between">
-            <button id="studio-play-btn" type="button" data-action="toggle-play" class="px-4 py-1.5 rounded-full bg-white text-brandNavy hover:bg-powder text-xs font-bold transition">▶ Play</button>
-            <span id="studio-time" class="text-xs font-mono text-powder">00:00 / 60:00</span>
-          </div>
-        </div>
-      </div>
+    <div class="overflow-y-auto p-6 sm:p-8 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex gap-2">
-          <button type="button" data-action="stab" data-stab="overview" class="px-4 py-2 rounded-full text-sm font-semibold transition">Outline</button>
-          <button type="button" data-action="stab" data-stab="case" class="px-4 py-2 rounded-full text-sm font-semibold transition">Case</button>
+        <div class="seg" role="tablist">
+          <button type="button" data-action="stab" data-stab="overview">Outline</button>
+          <button type="button" data-action="stab" data-stab="case">Case</button>
         </div>
-        <button id="studio-complete-btn" type="button" data-action="complete" class="complete-btn px-4 py-2 rounded-full text-sm font-semibold border transition">Mark complete</button>
+        <button id="studio-complete-btn" type="button" data-action="complete" class="complete-btn">Mark complete</button>
       </div>
       <div id="studio-tab-content"></div>
+      <p class="text-xs text-dim">Preview player. Recordings are published after each live session.</p>
     </div>
   </div>
 </div>
 
-<!-- Registration -->
-<div id="reg-modal" data-backdrop class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="reg-title">
-  <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-soft-lg border border-skyline">
-    <div class="px-7 pt-6 pb-4 flex items-start justify-between gap-4">
+<div id="reg-modal" class="layer" role="dialog" aria-modal="true" aria-labelledby="reg-title" data-backdrop>
+  <div class="layer-panel max-w-lg max-h-[92vh] overflow-y-auto">
+    <div class="px-7 pt-7 pb-5 flex items-start justify-between gap-4">
       <div>
-        <h2 id="reg-title" class="font-serif text-2xl text-ink">Join iConnectSEM</h2>
-        <p class="text-sm text-steel mt-1">Free for medical and physiotherapy students.</p>
+        <h2 id="reg-title" class="font-display font-semibold text-2xl tracking-tight">Join iConnectSEM</h2>
+        <p class="text-sm text-mute mt-1">Free for medical and physiotherapy students.</p>
       </div>
       <button type="button" data-action="close-reg" class="icon-btn" aria-label="Close">✕</button>
     </div>
-    <div class="flex gap-6 px-7 border-b border-skyline/70">
-      <button type="button" data-action="regtab" data-regtab="student" class="pb-3 text-sm font-semibold border-b-2 transition">Join as a student</button>
-      <button type="button" data-action="regtab" data-regtab="university" class="pb-3 text-sm font-semibold border-b-2 transition">Represent your university</button>
-    </div>
+    <div class="px-7"><div class="seg w-full grid grid-cols-2">
+      <button type="button" data-action="regtab" data-regtab="student">Join as a student</button>
+      <button type="button" data-action="regtab" data-regtab="university">Represent a university</button>
+    </div></div>
     <div class="p-7">
       <form id="reg-student" data-reg-form class="space-y-4">
         <div class="grid sm:grid-cols-2 gap-4">
           <label class="field"><span>Full name</span><input required type="text" autocomplete="name" /></label>
-          <label class="field"><span>University email</span><input required type="email" autocomplete="email" placeholder="name@university.ac.uk" /></label>
+          <label class="field"><span>Email</span><input required type="email" autocomplete="email" placeholder="name@university.ac.uk" /></label>
         </div>
         <div class="grid sm:grid-cols-2 gap-4">
-          <label class="field"><span>University</span><input required type="text" placeholder="e.g. University of Liverpool" /></label>
+          <label class="field"><span>University or organisation</span><input required type="text" /></label>
           <label class="field"><span>I am a</span>
-            <select>
-              <option>Medical student</option>
-              <option>Physiotherapy student</option>
-              <option>Doctor in training</option>
-              <option>Physiotherapist or allied health professional</option>
-              <option>Specialist clinician</option>
-            </select>
+            <select><option>Medical student</option><option>Physiotherapy student</option><option>Doctor in training</option><option>Physiotherapist or allied health professional</option><option>Specialist clinician</option></select>
           </label>
         </div>
-        <button type="submit" class="w-full py-3 rounded-full bg-brandNavy hover:bg-cornflowerHover text-white text-sm font-semibold transition">Register interest</button>
+        <button type="submit" class="btn-light w-full">Register interest</button>
       </form>
-
       <div id="reg-university" class="hidden space-y-5">
-        <p class="text-sm text-steel leading-relaxed">Each participating university appoints medical and physiotherapy student representatives. Representatives promote events locally, liaise with sports medicine societies and help shape the programme.</p>
-        <div class="p-4 rounded-2xl bg-mist border border-skyline/80">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-cornflower">Message for your society committee</span>
-            <button type="button" data-action="copy-pitch" class="px-3 py-1 rounded-full bg-white hover:bg-powder border border-skyline text-ink text-xs font-semibold transition">Copy</button>
+        <p class="text-sm text-mute leading-relaxed">Each participating university appoints medical and physiotherapy student representatives, who promote events locally, work with sports medicine societies and help shape the programme.</p>
+        <div class="p-5 rounded-xl bg-raised border border-white/10">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="kicker">Message for your society</span>
+            <button type="button" data-action="copy-pitch" class="btn btn-sm border border-white/15 hover:bg-white/10 py-1.5">Copy</button>
           </div>
-          <p id="pitch-text" class="text-sm text-steel leading-relaxed">I would like our society to join iConnectSEM, an inter-university sports medicine education programme for medical and physiotherapy students. It offers a free online specialist lecture every two months, led by Professor Waqar A. Bhatti, and an annual national conference. I would act as our university representative and promote the programme locally. Would the committee support our participation?</p>
+          <p id="pitch-text" class="text-sm text-paper/80 leading-relaxed">I would like our society to join iConnectSEM, an inter-university sports medicine education programme for medical and physiotherapy students. It offers a free online specialist lecture every two months, led by Professor Waqar A. Bhatti, and an annual conference. I would act as our university representative and promote the programme locally. Would the committee support our participation?</p>
         </div>
         <form data-reg-form class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
@@ -289,41 +297,41 @@
             <label class="field"><span>University or society</span><input required type="text" /></label>
           </div>
           <label class="field"><span>Email</span><input required type="email" autocomplete="email" /></label>
-          <button type="submit" class="w-full py-3 rounded-full bg-brandNavy hover:bg-cornflowerHover text-white text-sm font-semibold transition">Express interest</button>
+          <button type="submit" class="btn-light w-full">Express interest</button>
         </form>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Vault drawer -->
-<div id="vault-drawer" data-backdrop class="hidden fixed inset-0 z-50 modal-backdrop flex justify-end" role="dialog" aria-modal="true" aria-labelledby="vault-title">
-  <div class="bg-white w-full max-w-md h-full shadow-soft-lg border-l border-skyline flex flex-col">
-    <div class="px-6 py-5 border-b border-skyline/70 flex items-center justify-between">
+<div id="vault-drawer" class="layer drawer" role="dialog" aria-modal="true" aria-labelledby="vault-title" data-backdrop>
+  <div class="layer-panel flex flex-col">
+    <div class="px-7 py-6 border-b border-white/10 flex items-center justify-between">
       <div>
-        <h2 id="vault-title" class="font-serif text-2xl text-ink">My Vault</h2>
-        <p class="text-sm text-steel">Saved lectures and progress</p>
+        <h2 id="vault-title" class="font-display font-semibold text-2xl tracking-tight">My Vault</h2>
+        <p class="text-sm text-mute">Saved lectures and progress</p>
       </div>
       <button type="button" data-action="close-vault" class="icon-btn" aria-label="Close">✕</button>
     </div>
-    <div class="p-6 overflow-y-auto flex-1 space-y-7">
-      <div class="p-5 rounded-2xl bg-canvas border border-skyline/80 space-y-4">
+    <div class="p-7 overflow-y-auto flex-1 space-y-8">
+      <div class="space-y-4">
         <div>
-          <div class="flex items-center justify-between text-sm font-semibold text-ink mb-2"><span>Lectures completed</span><span id="vault-completed-text">0 of 6</span></div>
-          <div class="w-full h-2 rounded-full bg-powder overflow-hidden"><div id="vault-completed-bar" class="h-full bg-cornflower rounded-full transition-all duration-500" style="width:0%"></div></div>
+          <div class="flex items-center justify-between text-sm mb-2"><span class="text-mute">Lectures completed</span><span id="vault-completed-text" class="font-semibold">0 of 6</span></div>
+          <div class="h-1 rounded-full bg-white/10 overflow-hidden"><div id="vault-completed-bar" class="h-full bg-accent rounded-full transition-all duration-700 ease-silk" style="width:0%"></div></div>
         </div>
-        <div class="flex items-center justify-between text-sm"><span class="text-steel">Cases answered correctly</span><span id="vault-cases" class="font-semibold text-ink">0 of 6</span></div>
+        <div class="flex items-center justify-between text-sm"><span class="text-mute">Cases answered correctly</span><span id="vault-cases" class="font-semibold">0 of 6</span></div>
       </div>
       <div>
-        <h3 class="footer-head mb-3">Saved lectures</h3>
+        <div class="kicker mb-4">Saved lectures</div>
         <div id="vault-list" class="space-y-3"></div>
       </div>
-      <a href="/lectures/" class="block text-center text-sm font-semibold text-cornflowerHover hover:underline">Browse all lectures →</a>
+      <p class="text-xs text-dim leading-relaxed">Your Vault is stored in this browser. Accounts that sync across devices are coming.</p>
     </div>
   </div>
 </div>
 
-<div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite"></div>
+<script id="modules-data" type="application/json">[{"id": 1, "code": "Session 01", "title": "Shoulder Overuse Injuries — Part I", "focus": "Rotator cuff pathology, impingement and tendinopathy.", "case": "A 24-year-old university swimmer presents with anterolateral shoulder pain during the catch phase. Dynamic ultrasound shows subacromial bursal bunching on abduction with partial-thickness supraspinatus tendinopathy.", "quiz": {"q": "What is a key advantage of ultrasound over static MRI when assessing suspected subacromial impingement?", "options": ["Real-time dynamic assessment during active elevation, with side-to-side comparison", "Better assessment of deep bone marrow oedema", "It removes the need for clinical examination"], "correct": 0, "why": "Ultrasound shows tendon gliding and impingement in real time and allows immediate comparison with the asymptomatic side."}, "img": "/img/session-1.webp"}, {"id": 2, "code": "Session 02", "title": "Shoulder Overuse Injuries — Part II", "focus": "Instability, labral pathology and the overhead athlete.", "case": "A 20-year-old fast bowler reports deep posterior shoulder pain in late cocking. MRI shows posterosuperior labral fraying and greater tuberosity cystic change, consistent with internal impingement.", "quiz": {"q": "In which position does posterosuperior internal impingement typically occur?", "options": ["Adduction and internal rotation", "Abduction and maximal external rotation (late cocking)", "Neutral extension"], "correct": 1, "why": "In abduction and maximal external rotation, the articular surface of the cuff contacts the posterosuperior glenoid labrum."}, "img": "/img/session-2.webp"}, {"id": 3, "code": "Session 03", "title": "Elbow Overuse Injuries", "focus": "Tendinopathy, ligament injuries and nerve entrapment.", "case": "A 28-year-old club tennis player has lateral elbow pain aggravated by backhand strokes. Ultrasound shows hypoechoic thickening and neovascularity of the common extensor origin.", "quiz": {"q": "Which tendon origin is most commonly involved in lateral elbow tendinopathy?", "options": ["Extensor carpi radialis brevis (ECRB)", "Flexor carpi ulnaris", "Pronator teres"], "correct": 0, "why": "The deep origin of extensor carpi radialis brevis is the structure primarily affected."}, "img": "/img/session-3.webp"}, {"id": 4, "code": "Session 04", "title": "Wrist and Hand Overuse Injuries", "focus": "TFCC, carpal instability and tendon pathology.", "case": "A 25-year-old hockey player reports ulnar-sided wrist clicking. Dynamic ultrasound during supination and ulnar deviation shows extensor carpi ulnaris (ECU) subluxation.", "quiz": {"q": "Why is clinical correlation essential when interpreting wrist MRI in athletes?", "options": ["MRI cannot show ligaments", "TFCC perforations and small ganglia are common incidental findings", "Ultrasound is never indicated at the wrist"], "correct": 1, "why": "Incidental TFCC changes and small ganglia are common in asymptomatic athletes, so imaging must be matched to localising clinical signs."}, "img": "/img/session-4.webp"}, {"id": 5, "code": "Session 05", "title": "Knee Overuse Injuries", "focus": "Patellofemoral pathology, tendinopathy and bone stress.", "case": "A 21-year-old distance runner develops progressive medial proximal tibial pain with focal bony tenderness. MRI shows a high-grade posteromedial tibial bone stress injury.", "quiz": {"q": "Which imaging modality is the reference standard for early bone stress injury?", "options": ["Plain radiograph", "MRI with fluid-sensitive sequences", "Diagnostic ultrasound"], "correct": 1, "why": "MRI shows periosteal and marrow oedema weeks before radiographs show cortical change."}, "img": "/img/session-5.webp"}, {"id": 6, "code": "Session 06", "title": "Thigh and Groin Overuse Injuries", "focus": "Muscle injuries, adductor pathology and athletic groin pain.", "case": "A 23-year-old footballer has medial groin pain on kicking. There is adductor tenderness and pain on resisted adduction; MRI confirms an adductor injury.", "quiz": {"q": "Under the Doha agreement, how is adductor-related groin pain defined clinically?", "options": ["Adductor tenderness and pain on resisted adduction testing", "Pain only on passive hip flexion and internal rotation", "Isolated tenderness over the pubic symphysis"], "correct": 0, "why": "Adductor-related groin pain requires both adductor tenderness and pain on resisted adduction."}, "img": "/img/session-6.webp"}]</script>
 <script src="/app.js" defer></script>
 </body>
 </html>

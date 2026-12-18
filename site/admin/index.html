@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin | iConnectSEM</title><meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="/styles.css?v=19b59bf1ca" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="/styles.css?v=8cab3d3142" />
 </head>
 <body class="bg-paper">
 <header class="border-b border-ink/10 bg-white"><div class="wrap h-16 flex items-center justify-between gap-4">
@@ -23,7 +23,7 @@
   <section id="dash" class="hidden">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <h1 class="font-display font-semibold text-4xl tracking-tight">Dashboard</h1>
-      <div class="seg"><button type="button" data-tab="regs" class="is-on">Registrations</button><button type="button" data-tab="lectures">Lectures</button></div>
+      <div class="seg"><button type="button" data-tab="regs" class="is-on">Registrations</button><button type="button" data-tab="lectures">Lectures</button><button type="button" data-tab="conference">Conference</button></div>
     </div>
     <div id="tab-regs" class="mt-10">
       <div class="grid grid-cols-3 max-w-xl border-y border-ink/10">
@@ -44,12 +44,26 @@
       </div>
     </div>
     <div id="tab-lectures" class="hidden mt-10">
-      <div class="p-5 rounded-2xl bg-accentSoft text-sm leading-relaxed max-w-3xl">Upload each recording to YouTube as <strong>Unlisted</strong> (not Private: private videos cannot play on other websites) with embedding allowed. Paste its link below, paste the chapter timestamps from the YouTube description, set the status to Published and save. Changes appear on the site within a minute. The newest published lecture is featured on the home page.</div>
-      <div id="lecture-list" class="mt-8 space-y-6"></div>
+      <div class="flex flex-wrap items-start justify-between gap-6">
+        <div class="p-5 rounded-2xl bg-accentSoft text-sm leading-relaxed max-w-3xl">Upload each recording to YouTube as <strong>Unlisted</strong> (not Private: private videos cannot play on other websites) with embedding allowed. Open a lecture below, paste its link and the chapter timestamps from the YouTube description, set the status to <strong>Published</strong> and save. Changes appear on the site within a minute. The newest published lecture is featured on the home page. Set a lecture to <strong>Hidden</strong> to take it off the site.</div>
+        <button id="add-lecture" type="button" class="btn-dark btn-sm shrink-0">+ Add lecture</button>
+      </div>
+      <div id="lecture-list" class="mt-8 space-y-3"></div>
+    </div>
+    <div id="tab-conference" class="hidden mt-10">
+      <div class="p-5 rounded-2xl bg-accentSoft text-sm leading-relaxed max-w-3xl">Edit the conference page. Leave a list row's text empty to remove it. Saved changes appear on <a class="underline" href="/conference/" target="_blank" rel="noopener">the conference page</a> straight away.</div>
+      <form id="conf-form" class="mt-8 space-y-6 pb-28"></form>
+      <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-ink/10">
+        <div class="wrap py-3 flex flex-wrap items-center justify-end gap-3">
+          <span id="conf-status" class="mr-auto text-sm text-mute"></span>
+          <button id="conf-reset" type="button" class="btn btn-sm border border-ink/15 hover:bg-ink/5">Reset to original</button>
+          <button id="conf-save" type="button" class="btn-dark btn-sm">Save conference details</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite"></div>
-<script src="/admin/admin.js?v=19b59bf1ca" defer></script>
+<script src="/admin/admin.js?v=8cab3d3142" defer></script>
 </body>
 </html>

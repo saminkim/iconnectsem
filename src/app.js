@@ -74,11 +74,13 @@
     const q = (($("library-search") || {}).value || "").trim().toLowerCase();
     let shown = 0;
     $$(".lcard", grid).forEach((card) => {
-      const L = byId(card.dataset.lid), id = L.id;
+      const L = byId(card.dataset.lid); if (!L) { card.classList.add("hidden"); return; }
+      const id = L.id;
       const ok = (lf === "all" || (lf === "saved" && S.saved.includes(id)) || (lf === "progress" && inProgress(id)) || (lf === "done" && S.completed.includes(id)))
-        && (!q || (L.title + " " + L.focus).toLowerCase().includes(q));
+        && (!q || (L.title + " " + L.focus + " " + (L.series || "")).toLowerCase().includes(q));
       card.classList.toggle("hidden", !ok); if (ok) shown++;
     });
+    $$("[data-series-block]", grid).forEach((b) => b.classList.toggle("hidden", !b.querySelector(".lcard:not(.hidden)")));
     $("library-empty").classList.toggle("hidden", shown > 0);
   }
 
@@ -126,7 +128,7 @@
     const host = $("yt-host"); host.innerHTML = '<div id="yt-frame" class="w-full h-full"></div>';
     $("t-placeholder").classList.toggle("hidden", !!L.yt);
     $("t-ph-msg").innerHTML = L.status === "published"
-      ? "The unlisted YouTube recording plays here.<br><span class='text-white/40'>Add the video link for this lecture in content/lectures.json.</span>"
+      ? "The recording will appear here shortly."
       : "Recording available after the live session.<br><span class='text-white/40'>" + esc(L.date_label) + "</span>";
     const resume = at != null ? at : (S.progress[id] && !S.completed.includes(id) ? Math.max(0, (S.progress[id].t || 0) - 3) : 0);
     if (L.yt) {
@@ -178,11 +180,12 @@
         L.chapters.map((c) => `<button type="button" class="chapter" data-action="seek" data-t="${c.t}"><span class="t">${fmt(c.t)}</span><span>${esc(c.label)}</span></button>`).join("");
       T.lastChapter = -1; highlightChapter(T.player && T.player.getCurrentTime ? T.player.getCurrentTime() : 0);
     } else if (T.tab === "case") {
-      const q = L.quiz;
-      box.innerHTML = `<div class="p-4 rounded-xl bg-white/5 text-[14px] leading-relaxed text-white/85"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-white/45 mb-2">Anonymised case</div>${esc(L.case)}</div>
-        <div class="mt-5 text-[14px] font-medium">${esc(q.q)}</div>
+      const q = L.quiz && L.quiz.q && L.quiz.options && L.quiz.options.length ? L.quiz : null;
+      box.innerHTML = (L.case ? `<div class="p-4 rounded-xl bg-white/5 text-[14px] leading-relaxed text-white/85"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-white/45 mb-2">Anonymised case</div>${esc(L.case)}</div>` : "")
+        + (q ? `<div class="mt-5 text-[14px] font-medium">${esc(q.q)}</div>
         <div class="mt-3 space-y-2">${q.options.map((o, i) => `<button type="button" data-action="answer" data-idx="${i}" class="w-full text-left p-3.5 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/5 text-[14px] text-white/85 transition"><span class="font-mono text-xs text-white/40 mr-3">${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`).join("")}</div>
-        <div id="t-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>`;
+        <div id="t-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>` : "")
+        || '<p class="px-2 text-[14px] text-white/60">The case for this session will be added soon.</p>';
     } else {
       box.innerHTML = `<div class="px-2 space-y-5 text-[14px] text-white/80 leading-relaxed">
         <div><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-white/45 mb-1">Focus</div>${esc(L.focus)}</div>
@@ -192,7 +195,8 @@
     }
   }
   function answer(i) {
-    const q = T.L.quiz, ok = i === q.correct, fb = $("t-feedback");
+    const q = T.L.quiz; if (!q) return;
+    const ok = i === q.correct, fb = $("t-feedback");
     fb.className = "mt-4 p-4 rounded-xl text-sm leading-relaxed " + (ok ? "bg-emerald-500/15 text-emerald-200" : "bg-white/5 text-white/85");
     fb.innerHTML = `<strong>${ok ? "Correct." : "Not quite."}</strong> ${esc(q.why)}`;
     if (ok && !S.answered.includes(T.L.id)) { S.answered.push(T.L.id); persist(); }
@@ -217,7 +221,7 @@
   }
   function renderLatest() {
     const box = $("latest-lecture"); if (!box) return;
-    const L = latestLecture();
+    const L = latestLecture(); if (!L) { const sec = $("latest-section"); if (sec) sec.classList.add("hidden"); return; }
     const media = L.yt ? `<img src="https://i.ytimg.com/vi/${L.yt}/maxresdefault.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />` : ph("Video thumbnail: the newest lecture recording.", "Latest video placeholder");
     box.innerHTML = `<div class="lg:col-span-8"><div class="lcard group"><div class="lcard-media rounded-2xl">${media}
         <button type="button" class="absolute inset-0" data-action="play" data-id="${L.id}" aria-label="Play ${esc(L.title)}"></button>
@@ -231,24 +235,37 @@
         <ol class="mt-2">${L.chapters.slice(0, 5).map((c) => `<li><button type="button" data-action="play" data-id="${L.id}" data-at="${c.t}" class="w-full text-left py-3 border-b border-ink/10 flex gap-5 hover:text-accent transition"><span class="font-mono text-xs text-accent w-12 pt-0.5">${esc(c.stamp)}</span><span class="text-[15px]">${esc(c.label)}</span></button></li>`).join("")}</ol>
         <button type="button" data-action="play" data-id="${L.id}" class="btn-dark mt-6 self-start">${ICON.play} Watch now</button></div>`;
   }
+  const FORMAT = DATA.format_chapters || [];
+  const seriesHTML = () => {
+    const groups = new Map();
+    LECTURES.forEach((L) => { const k = L.series || "Lectures"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(L); });
+    return [...groups].map(([name, list]) => `<section class="series-block" data-series-block><h2 class="h3 mb-8">${esc(name)}</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">${list.map(cardHTML).join("")}</div></section>`).join("");
+  };
+  function applyLecture(r) {
+    let L = byId(r.id);
+    if (r.status === "hidden") { if (L) LECTURES.splice(LECTURES.indexOf(L), 1); return; }
+    if (!L) { L = { id: r.id, code: "", title: "", focus: "", series: "", speakers: "", date: "", date_label: "", status: "upcoming", image_note: "", case: "", quiz: null, yt: "", chapters: [], planned: true }; LECTURES.push(L); }
+    ["code", "title", "focus", "series", "speakers", "date", "date_label", "status", "image_note", "case"].forEach((k) => { if (k in r && r[k] != null) L[k] = r[k]; });
+    if ("quiz" in r) L.quiz = r.quiz;
+    if ("youtube" in r) L.yt = r.youtube || "";
+    const ch = parseChapters(Array.isArray(r.chapters) ? r.chapters : String(r.chapters || "").split("\n"));
+    if (ch.length) { L.chapters = ch; L.planned = false; }
+    else if (!L.chapters || !L.chapters.length) { L.chapters = parseChapters(FORMAT); L.planned = true; }
+  }
   async function loadLiveLectures() {
     try {
       const res = await fetch("/api/lectures", { headers: { accept: "application/json" } });
       if (!res.ok) return;
       const rows = (await res.json()).lectures || [];
       if (!rows.length) return;
-      rows.forEach((r) => {
-        const L = byId(r.id); if (!L) return;
-        if (r.youtube) L.yt = r.youtube;
-        if (r.status) L.status = r.status;
-        if (r.date) L.date = r.date;
-        if (r.date_label) L.date_label = r.date_label;
-        if (r.speakers) L.speakers = r.speakers;
-        const ch = parseChapters(String(r.chapters || "").split("\n"));
-        if (ch.length) { L.chapters = ch; L.planned = false; }
-      });
-      const grid = $("library-grid"); if (grid) grid.innerHTML = LECTURES.map(cardHTML).join("");
+      rows.forEach(applyLecture);
+      LECTURES.sort((a, b) => parseInt(a.id.split("-")[1], 10) - parseInt(b.id.split("-")[1], 10));
+      const grid = $("library-grid"); if (grid) grid.innerHTML = seriesHTML();
+      $$("[data-stat=total]").forEach((el) => (el.textContent = LECTURES.length));
       renderLatest(); syncUI();
+      const m = location.hash.match(/^#(session-\d+)$/);
+      if (m && byId(m[1]) && !$("theatre").classList.contains("is-open")) openTheatre(m[1], null, false);
     } catch (e) { /* keep the built-in lecture data */ }
   }
 

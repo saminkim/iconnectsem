@@ -4,7 +4,7 @@ Content lives in ../content/*.json and src/map.json (made by tools/gen_map.mjs).
 import html
 import json
 import math
-import os
+import os, subprocess
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -273,7 +273,7 @@ SWITCHER = '''
 
 
 def scripts(extra=""):
-    data = json.dumps({"lectures": LECTURES}, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps({"lectures": LECTURES, "format_chapters": FORMAT_CHAPTERS}, ensure_ascii=False).replace("</", "<\\/")
     return f'''{THEATRE}{REG}{SWITCHER if PREVIEW_SWITCHER else ""}
 <script id="site-data" type="application/json">{data}</script>{extra}
 <script src="/app.js?v=__ASSET_V__" defer></script>
@@ -303,6 +303,13 @@ def page_top(kicker, title, lead, extra=""):
   </div>
 </section>'''
 
+
+def series_blocks(lectures):
+    groups = {}
+    for L in lectures:
+        groups.setdefault(L.get("series") or "Lectures", []).append(L)
+    return "".join(f'''<section class="series-block" data-series-block><h2 class="h3 mb-8">{e(name)}</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">{"".join(lcard(x) for x in items)}</div></section>''' for name, items in groups.items())
 
 def lcard(L):
     media = (f'<img src="https://i.ytimg.com/vi/{L["yt"]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" />' if L["yt"]
@@ -448,8 +455,7 @@ LECTURES_PAGE = page_top("Lectures", "Online specialist lectures, every two mont
       <label class="relative"><span class="sr-only">Search lectures</span>
         <input id="library-search" type="search" placeholder="Search topics" class="w-full lg:w-72 px-4 py-2.5 rounded-full bg-white border border-ink/15 text-sm placeholder:text-dim focus:outline-none focus:border-accent" /></label>
     </div>
-    <h2 class="h3 mb-8" data-reveal>Year one: overuse injuries</h2>
-    <div id="library-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">{"".join(lcard(x) for x in LECTURES)}</div>
+    <div id="library-grid" class="space-y-20">{series_blocks(LECTURES)}</div>
     <p id="library-empty" class="hidden py-16 text-center text-mute border-y border-ink/10">No lectures match this view.</p>
   </div>
 </section>
@@ -488,7 +494,7 @@ VAULT = page_top("My Vault", "Your lectures, in one place.",
     "Pick up where you left off, keep the sessions you want to revisit and see your progress through the curriculum. Your Vault is saved on this device until member accounts launch.") + f'''
 <section class="pb-8">
   <div class="wrap grid grid-cols-2 lg:grid-cols-4 border-y border-ink/10" data-reveal>
-    <div class="py-7 pr-6"><div class="kicker">Completed</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="done">0</div><div class="text-xs text-mute mt-1">of {len(LECTURES)} sessions</div></div>
+    <div class="py-7 pr-6"><div class="kicker">Completed</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="done">0</div><div class="text-xs text-mute mt-1">of <span data-stat="total">{len(LECTURES)}</span> sessions</div></div>
     <div class="py-7 px-6 border-l border-ink/10"><div class="kicker">In progress</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="progress">0</div></div>
     <div class="py-7 px-6 lg:border-l border-ink/10 border-t lg:border-t-0"><div class="kicker">Saved</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="saved">0</div></div>
     <div class="py-7 px-6 border-l border-ink/10 border-t lg:border-t-0"><div class="kicker">Cases answered</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="cases">0</div></div>
@@ -513,99 +519,61 @@ VAULT = page_top("My Vault", "Your lectures, in one place.",
 # ---------------------------------------------------------------------------
 # CONFERENCE (modelled on the structure of established SEM conference sites)
 # ---------------------------------------------------------------------------
-PROGRAMME = [
-    ("08:30", "Registration and coffee", "Foyer", "connect", ""),
-    ("09:15", "Welcome and opening remarks", "Main hall", "learn", "Programme leadership"),
-    ("09:30", "Keynote: The multidisciplinary team in elite sport", "Main hall", "learn", "Keynote speaker TBC"),
-    ("10:30", "Shoulder and elbow: from examination to imaging", "Main hall", "learn", "Faculty TBC"),
-    ("10:30", "Live ultrasound demonstration: shoulder", "Room 2", "practise", "Faculty TBC"),
-    ("11:30", "Clinical examination workshop: knee and hip", "Skills lab", "practise", "Faculty TBC"),
-    ("12:30", "Lunch and exhibition", "Exhibition hall", "connect", ""),
-    ("13:30", "MRI interpretation workshop", "Room 2", "practise", "Faculty TBC"),
-    ("13:30", "Bone stress injuries and the female athlete", "Main hall", "learn", "Faculty TBC"),
-    ("14:30", "Rehabilitation and return to play workshop", "Skills lab", "practise", "Faculty TBC"),
-    ("15:30", "Careers in sport and exercise medicine: panel", "Main hall", "connect", "Panel TBC"),
-    ("16:30", "Closing keynote", "Main hall", "learn", "Keynote speaker TBC"),
-    ("17:15", "Networking reception", "Foyer", "connect", ""),
-]
-STREAM = {"learn": ("Learn", "bg-accentSoft text-accent"), "practise": ("Practise", "bg-[#E9F6EE] text-[#1E7A46]"), "connect": ("Connect", "bg-[#F6EFE4] text-[#94601B]")}
-prog_html = "".join(f'''<li class="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[6rem_1fr_auto] gap-x-6 gap-y-1 py-5 border-t border-ink/10" data-stream="{s}">
-  <span class="font-mono text-sm pt-0.5">{t}</span>
-  <div><div class="font-medium text-[16px]">{e(title)}</div><div class="text-sm text-mute mt-0.5">{e(room)}{(" · " + e(who)) if who else ""}</div></div>
-  <span class="col-start-2 sm:col-start-3 justify-self-start sm:justify-self-end badge {STREAM[s][1]}">{STREAM[s][0]}</span></li>''' for t, title, room, s, who in PROGRAMME)
+# Editable parts come from content/conference.json, rendered by lib/conference.js (the same templates
+# Cloudflare uses to swap in details saved in the admin area). Elements marked data-conf="..." are replaced.
+CONF = json.loads(subprocess.run(["node", "--no-warnings", os.path.join(ROOT, "tools", "render_conf.mjs")],
+                                 check=True, capture_output=True, text=True).stdout)
+CONF_TITLE = load("content/conference.json")["title"]
 
-AUDIENCE = ["Medical students", "Physiotherapy students", "Sport science and rehabilitation students", "Foundation and specialty doctors",
-            "GPs with an interest in sport", "Sport and exercise medicine physicians", "Musculoskeletal radiologists", "Orthopaedic surgeons",
-            "Physiotherapists", "Sports rehabilitators and sports scientists"]
-FAQ = [("Who can attend?", "All healthcare professionals and students with an interest in sport and exercise medicine."),
-       ("When will registration open?", "Registration opens once the date and venue are confirmed. Register your interest to be told first."),
-       ("Will the conference carry CPD?", "CPD accreditation will be applied for. Details to be confirmed."),
-       ("Is lunch included?", "Refreshments and lunch are planned to be provided. To be confirmed."),
-       ("Will sessions be recorded?", "Selected keynotes may be recorded and added to the lecture library for members. To be confirmed."),
-       ("Is the venue accessible?", "We will choose a fully accessible venue and publish access information with the venue details."),
-       ("How can my organisation sponsor or exhibit?", "Sponsorship and exhibition packages will be available. Sponsors have no influence on educational content.")]
-faq_html = "".join(f'<details class="faq border-t border-ink/10"><summary>{e(q)}</summary><p class="pb-6 -mt-1 text-mute leading-relaxed max-w-2xl">{e(a)}</p></details>' for q, a in FAQ)
-speakers = "".join(f'''<div data-reveal style="--d:{i * 60}ms"><div class="tile aspect-[4/5] rounded-2xl">{ph("Speaker portrait, 4:5", "absolute inset-0")}</div>
-  <div class="mt-4 font-display font-semibold text-lg">Speaker to be announced</div><div class="text-sm text-mute">{role}</div></div>''' for i, role in enumerate(
-    ["Keynote · Sport and exercise medicine", "Keynote · Musculoskeletal radiology", "Orthopaedic surgery", "Physiotherapy and rehabilitation"]))
+def conf(key, tag="div", cls="", attrs=""):
+    return f'<{tag} data-conf="{key}"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}{(" " + attrs) if attrs else ""}>{CONF[key]}</{tag}>'
 
 CONFERENCE = f'''
 <section class="pt-36 sm:pt-44 pb-12">
   <div class="wrap">
-    <div class="flex flex-wrap items-center gap-3" data-reveal><span class="kicker">Annual conference</span><span class="tbc">Details to be confirmed</span></div>
-    <h1 class="vt-title display mt-5 text-[2.8rem] sm:text-7xl lg:text-[5.6rem] max-w-5xl" data-reveal style="--d:60ms">1st Annual iConnectSEM Conference 2027</h1>
-    <div class="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-lg" data-reveal style="--d:120ms">
-      <span><span class="text-mute">Date</span> &nbsp;Saturday 12 June 2027 <span class="tbc">TBC</span></span>
-      <span><span class="text-mute">Venue</span> &nbsp;Manchester <span class="tbc">TBC</span></span>
-    </div>
-    <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--d:180ms">
-      <button type="button" data-action="join" data-tab="student" class="btn-dark">Register interest</button>
-      <a href="#programme" class="btn-line">View draft programme</a>
-    </div>
+    <div class="flex flex-wrap items-center gap-3" data-reveal><span class="kicker">Annual conference</span>{conf("badge", "span")}</div>
+    <h1 class="vt-title display mt-5 text-[2.8rem] sm:text-7xl lg:text-[5.6rem] max-w-5xl" data-conf="title" data-reveal style="--d:60ms">{CONF["title"]}</h1>
+    {conf("facts", "div", "mt-8 flex flex-wrap gap-x-10 gap-y-3 text-lg", 'data-reveal style="--d:120ms"')}
+    {conf("register-hero", "div", "mt-10 flex flex-wrap gap-3", 'data-reveal style="--d:180ms"')}
   </div>
 </section>
 <section class="pb-20"><div class="wrap"><div class="tile aspect-[21/9] rounded-2xl" data-reveal>{ph("Video or photo: conference showreel, auditorium and workshops, wide 21:9", "absolute inset-0", vt="branch-conference", tag="Showreel placeholder")}</div></div></section>
 
 <section class="py-20 sm:py-28 border-t border-ink/10">
   <div class="wrap grid lg:grid-cols-12 gap-14">
-    <div class="lg:col-span-5"><div class="kicker" data-reveal>What to expect</div><h2 class="h2 mt-4" data-reveal style="--d:60ms">One day. Learn, practise and connect.</h2>
-      <p class="lead mt-5" data-reveal style="--d:120ms">A face-to-face meeting for healthcare professionals and students interested in sport and exercise medicine, built around keynotes, hands-on workshops and time to meet the people shaping the field.</p></div>
-    <div class="lg:col-span-6 lg:col-start-7 grid sm:grid-cols-2 gap-8" data-reveal style="--d:120ms">
-      <div><div class="font-display font-semibold text-xl">Keynotes</div><p class="mt-2 text-sm text-mute">Leaders in sport and exercise medicine, radiology and surgery.</p></div>
-      <div><div class="font-display font-semibold text-xl">Live ultrasound</div><p class="mt-2 text-sm text-mute">Demonstrations of dynamic musculoskeletal scanning.</p></div>
-      <div><div class="font-display font-semibold text-xl">Workshops</div><p class="mt-2 text-sm text-mute">Examination, MRI interpretation and rehabilitation in small groups.</p></div>
-      <div><div class="font-display font-semibold text-xl">Careers and networking</div><p class="mt-2 text-sm text-mute">Meet faculty and peers across universities and professions.</p></div>
-    </div>
+    <div class="lg:col-span-5"><div class="kicker" data-reveal>What to expect</div>{conf("expect-title", "h2", "h2 mt-4", 'data-reveal style="--d:60ms"')}
+      {conf("expect-text", "p", "lead mt-5", 'data-reveal style="--d:120ms"')}</div>
+    {conf("highlights", "div", "lg:col-span-6 lg:col-start-7 grid sm:grid-cols-2 gap-8", 'data-reveal style="--d:120ms"')}
   </div>
 </section>
 
 <section class="py-20 sm:py-28 bg-white border-y border-ink/10">
   <div class="wrap grid lg:grid-cols-12 gap-14">
-    <div class="lg:col-span-5"><div class="kicker" data-reveal>Who it's for</div><h2 class="h2 mt-4" data-reveal style="--d:60ms">Open to all healthcare professionals and students.</h2></div>
-    <ul class="lg:col-span-6 lg:col-start-7 rule-list grid sm:grid-cols-2 sm:gap-x-10" data-reveal style="--d:120ms">{"".join(f"<li>{a}</li>" for a in AUDIENCE)}</ul>
+    <div class="lg:col-span-5"><div class="kicker" data-reveal>Who it's for</div>{conf("audience-title", "h2", "h2 mt-4", 'data-reveal style="--d:60ms"')}</div>
+    {conf("audience", "ul", "lg:col-span-6 lg:col-start-7 rule-list grid sm:grid-cols-2 sm:gap-x-10", 'data-reveal style="--d:120ms"')}
   </div>
 </section>
 
 <section class="py-16 border-b border-ink/10">
-  <div class="wrap grid grid-cols-2 lg:grid-cols-4" data-reveal>
-    <div class="py-6 pr-6"><div class="font-display font-semibold text-5xl">250</div><div class="text-sm text-mute mt-1">Delegates (target)</div></div>
-    <div class="py-6 px-6 border-l border-ink/10"><div class="font-display font-semibold text-5xl">20+</div><div class="text-sm text-mute mt-1">Speakers</div></div>
-    <div class="py-6 px-6 lg:border-l border-ink/10"><div class="font-display font-semibold text-5xl">8</div><div class="text-sm text-mute mt-1">Workshops</div></div>
-    <div class="py-6 px-6 border-l border-ink/10"><div class="font-display font-semibold text-5xl">1</div><div class="text-sm text-mute mt-1">Day</div></div>
-  </div>
+  {conf("stats", "div", "wrap grid grid-cols-2 lg:grid-cols-4", "data-reveal")}
 </section>
 
 <section id="programme" class="py-20 sm:py-28 scroll-mt-24">
   <div class="wrap">
-    {sec_head("Draft programme", "Programme.", "Indicative timings and sessions. The final programme will be published once faculty are confirmed.", right='<div class="flex flex-wrap gap-2" data-reveal><button class="chip" data-action="stream" data-s="all">All</button><button class="chip" data-action="stream" data-s="learn">Learn</button><button class="chip" data-action="stream" data-s="practise">Practise</button><button class="chip" data-action="stream" data-s="connect">Connect</button></div>')}
-    <ol id="programme-list" class="border-b border-ink/10" data-reveal>{prog_html}</ol>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div><div class="kicker" data-reveal>Draft programme</div><h2 class="h2 mt-4 max-w-3xl" data-reveal style="--d:60ms">Programme.</h2>
+        {conf("programme-note", "p", "lead mt-5 max-w-xl", 'data-reveal style="--d:120ms"')}</div>
+      <div class="flex flex-wrap gap-2" data-reveal><button class="chip" data-action="stream" data-s="all">All</button><button class="chip" data-action="stream" data-s="learn">Learn</button><button class="chip" data-action="stream" data-s="practise">Practise</button><button class="chip" data-action="stream" data-s="connect">Connect</button></div>
+    </div>
+    {conf("programme", "ol", "border-b border-ink/10", 'id="programme-list" data-reveal')}
   </div>
 </section>
 
 <section class="py-20 sm:py-28 bg-white border-y border-ink/10">
   <div class="wrap">
-    {sec_head("Speakers", "Learn from leading experts.", "Speakers are invited by the programme committee and will be announced in stages.")}
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">{speakers}</div>
+    <div class="mb-12"><div class="kicker" data-reveal>Speakers</div><h2 class="h2 mt-4 max-w-3xl" data-reveal style="--d:60ms">Learn from leading experts.</h2>
+      {conf("speakers-note", "p", "lead mt-5 max-w-xl", 'data-reveal style="--d:120ms"')}</div>
+    {conf("speakers", "div", "grid grid-cols-2 lg:grid-cols-4 gap-6")}
   </div>
 </section>
 
@@ -614,30 +582,21 @@ CONFERENCE = f'''
     <div class="lg:col-span-6" data-reveal><div class="tile aspect-[4/3] rounded-2xl">{ph("Photo: venue exterior or main hall, 4:3", "absolute inset-0")}</div></div>
     <div class="lg:col-span-5 lg:col-start-8">
       <div class="kicker" data-reveal>Venue and travel</div>
-      <h2 class="h2 mt-4" data-reveal style="--d:60ms">Manchester <span class="tbc">TBC</span></h2>
-      <p class="lead mt-5" data-reveal style="--d:120ms">Venue name and address to be confirmed: a participating university or conference centre with good rail links.</p>
-      <ul class="rule-list mt-8" data-reveal style="--d:160ms">
-        <li><span class="font-medium">Rail</span> <span class="text-mute">· Nearest station and walking time TBC</span></li>
-        <li><span class="font-medium">Tram and bus</span> <span class="text-mute">· Local routes TBC</span></li>
-        <li><span class="font-medium">Air</span> <span class="text-mute">· Nearest airport and transfer TBC</span></li>
-        <li><span class="font-medium">Accommodation</span> <span class="text-mute">· Partner hotels and any delegate rate TBC</span></li>
-      </ul>
+      {conf("venue-title", "h2", "h2 mt-4", 'data-reveal style="--d:60ms"')}
+      {conf("venue-text", "p", "lead mt-5", 'data-reveal style="--d:120ms"')}
+      {conf("travel", "ul", "rule-list mt-8", 'data-reveal style="--d:160ms"')}
     </div>
   </div>
 </section>
 
 <section class="py-20 sm:py-28 bg-ink text-white">
-  <div class="wrap grid md:grid-cols-2 gap-14">
-    <div data-reveal><div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/50">Evening</div><h3 class="mt-4 font-display font-semibold text-3xl tracking-tight">Networking reception</h3>
-      <p class="mt-4 text-white/65 leading-relaxed">Drinks and conversation with faculty, representatives and delegates from across the network. 17:15 onwards. Details TBC.</p></div>
-    <div data-reveal style="--d:120ms"><div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/50">Morning</div><h3 class="mt-4 font-display font-semibold text-3xl tracking-tight">Conference 5k run</h3>
-      <p class="mt-4 text-white/65 leading-relaxed">An optional, free 5k before registration opens. Route and timing TBC.</p></div>
-  </div>
+  {conf("extras", "div", "wrap grid md:grid-cols-2 gap-14")}
 </section>
 
 <section class="py-20 sm:py-28 bg-white border-y border-ink/10">
   <div class="wrap">
-    {sec_head("Partners", "Sponsors and exhibitors.", "Sponsorship helps keep student places free or affordable. Sponsors have no influence on educational content, clinical recommendations or faculty independence.")}
+    <div class="mb-12"><div class="kicker" data-reveal>Partners</div><h2 class="h2 mt-4 max-w-3xl" data-reveal style="--d:60ms">Sponsors and exhibitors.</h2>
+      {conf("partners-text", "p", "lead mt-5 max-w-xl", 'data-reveal style="--d:120ms"')}</div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4" data-reveal>{"".join(f'<div class="tile aspect-[3/2] rounded-xl">{ph("Sponsor logo", "absolute inset-0", tag="Logo")}</div>' for _ in range(4))}</div>
     <button type="button" data-action="join" data-tab="university" class="btn-line mt-10">Sponsorship enquiries</button>
   </div>
@@ -646,16 +605,16 @@ CONFERENCE = f'''
 <section class="py-20 sm:py-28">
   <div class="wrap grid lg:grid-cols-12 gap-14">
     <div class="lg:col-span-4"><div class="kicker" data-reveal>FAQs</div><h2 class="h2 mt-4" data-reveal style="--d:60ms">Questions.</h2>
-      <p class="lead mt-5" data-reveal>The programme is reviewed by Dr Sam Kim with the programme leadership and student representatives.</p></div>
-    <div class="lg:col-span-7 lg:col-start-6 border-b border-ink/10" data-reveal style="--d:120ms">{faq_html}</div>
+      {conf("faq-lead", "p", "lead mt-5", "data-reveal")}</div>
+    {conf("faq", "div", "lg:col-span-7 lg:col-start-6 border-b border-ink/10", 'data-reveal style="--d:120ms"')}
   </div>
 </section>
 
 <section class="py-28 sm:py-36 bg-ink text-white text-center">
   <div class="wrap">
-    <h2 class="h2" data-reveal>Book your place.</h2>
-    <p class="mt-5 text-lg text-white/60 max-w-md mx-auto" data-reveal style="--d:80ms">Registration opens once details are confirmed. Register your interest to hear first about dates and keynote announcements.</p>
-    <div class="mt-10" data-reveal style="--d:160ms"><button type="button" data-action="join" data-tab="student" class="btn bg-white text-ink px-6 py-3.5 hover:scale-[1.02]">Register interest</button></div>
+    {conf("book-title", "h2", "h2", "data-reveal")}
+    {conf("book-text", "p", "mt-5 text-lg text-white/60 max-w-md mx-auto", 'data-reveal style="--d:80ms"')}
+    {conf("register-book", "div", "mt-10", 'data-reveal style="--d:160ms"')}
   </div>
 </section>
 '''
@@ -956,7 +915,7 @@ PAGES = [
     ("lectures/index.html", "/lectures/", "Lectures", "Lectures | iConnectSEM",
      "Six 60-minute online sports medicine lectures a year, with chapters, saved lectures and progress tracking.", LECTURES_PAGE, ""),
     ("vault/index.html", "/vault/", "Vault", "My Vault | iConnectSEM", "Your saved lectures and progress.", VAULT, ""),
-    ("conference/index.html", "/conference/", "Conference", "1st Annual iConnectSEM Conference 2027",
+    ("conference/index.html", "/conference/", "Conference", CONF_TITLE + " | iConnectSEM",
      "A face-to-face conference for healthcare professionals and students interested in sport and exercise medicine. Details to be confirmed.", CONFERENCE, ""),
     ("network/index.html", "/network/", "Network", "Network | iConnectSEM",
      "Map of UK universities with medicine, physiotherapy, sport science and rehabilitation courses, and the iConnectSEM specialist network.", NETWORK, MAP_DATA + WEB_DATA),
@@ -990,7 +949,7 @@ ADMIN = f'''<!DOCTYPE html>
   <section id="dash" class="hidden">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <h1 class="font-display font-semibold text-4xl tracking-tight">Dashboard</h1>
-      <div class="seg"><button type="button" data-tab="regs" class="is-on">Registrations</button><button type="button" data-tab="lectures">Lectures</button></div>
+      <div class="seg"><button type="button" data-tab="regs" class="is-on">Registrations</button><button type="button" data-tab="lectures">Lectures</button><button type="button" data-tab="conference">Conference</button></div>
     </div>
     <div id="tab-regs" class="mt-10">
       <div class="grid grid-cols-3 max-w-xl border-y border-ink/10">
@@ -1011,8 +970,22 @@ ADMIN = f'''<!DOCTYPE html>
       </div>
     </div>
     <div id="tab-lectures" class="hidden mt-10">
-      <div class="p-5 rounded-2xl bg-accentSoft text-sm leading-relaxed max-w-3xl">Upload each recording to YouTube as <strong>Unlisted</strong> (not Private: private videos cannot play on other websites) with embedding allowed. Paste its link below, paste the chapter timestamps from the YouTube description, set the status to Published and save. Changes appear on the site within a minute. The newest published lecture is featured on the home page.</div>
-      <div id="lecture-list" class="mt-8 space-y-6"></div>
+      <div class="flex flex-wrap items-start justify-between gap-6">
+        <div class="p-5 rounded-2xl bg-accentSoft text-sm leading-relaxed max-w-3xl">Upload each recording to YouTube as <strong>Unlisted</strong> (not Private: private videos cannot play on other websites) with embedding allowed. Open a lecture below, paste its link and the chapter timestamps from the YouTube description, set the status to <strong>Published</strong> and save. Changes appear on the site within a minute. The newest published lecture is featured on the home page. Set a lecture to <strong>Hidden</strong> to take it off the site.</div>
+        <button id="add-lecture" type="button" class="btn-dark btn-sm shrink-0">+ Add lecture</button>
+      </div>
+      <div id="lecture-list" class="mt-8 space-y-3"></div>
+    </div>
+    <div id="tab-conference" class="hidden mt-10">
+      <div class="p-5 rounded-2xl bg-accentSoft text-sm leading-relaxed max-w-3xl">Edit the conference page. Leave a list row's text empty to remove it. Saved changes appear on <a class="underline" href="/conference/" target="_blank" rel="noopener">the conference page</a> straight away.</div>
+      <form id="conf-form" class="mt-8 space-y-6 pb-28"></form>
+      <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-ink/10">
+        <div class="wrap py-3 flex flex-wrap items-center justify-end gap-3">
+          <span id="conf-status" class="mr-auto text-sm text-mute"></span>
+          <button id="conf-reset" type="button" class="btn btn-sm border border-ink/15 hover:bg-ink/5">Reset to original</button>
+          <button id="conf-save" type="button" class="btn-dark btn-sm">Save conference details</button>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -1035,7 +1008,8 @@ if __name__ == "__main__":
         fh.write(ADMIN)
     with open(os.path.join(HERE, "admin.js")) as src, open(os.path.join(DIST, "admin", "admin.js"), "w") as dst:
         dst.write(src.read())
-    base = [{k: L.get(k) for k in ("id", "code", "title", "status", "date", "date_label", "speakers", "yt")} | {"chapters": L["chapters_raw"]} for L in LECTURES]
+    base = [{k: L.get(k) for k in ("id", "series", "code", "title", "focus", "speakers", "status", "date", "date_label", "image_note", "case", "quiz")}
+            | {"youtube": L["yt"], "chapters": L["chapters_raw"]} for L in LECTURES]
     with open(os.path.join(DIST, "lectures.json"), "w") as fh:
         json.dump({"lectures": base}, fh, ensure_ascii=False)
     print("built", len(PAGES), "pages · latest lecture:", LATEST["id"])

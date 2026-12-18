@@ -22,6 +22,8 @@ After editing, run `npm install` once, then `./build.sh` to regenerate `site/`, 
 
 - Sign in with the `ADMIN_PASSWORD` secret set in Cloudflare (Workers & Pages → iconnect → Settings → Variables and secrets). To change it, edit the secret and redeploy.
 - **Registrations**: everyone who registers interest, filter by students or universities, search, copy emails, download CSV, delete on request.
-- **Lectures**: paste an Unlisted YouTube link, set status to Published, add the date and the chapter lines from the YouTube description. Changes appear on the site within about a minute, with no redeploy.
-- Data lives in the Cloudflare D1 database `iconnectsem-db`, bound to the project as `DB`. Server code is in `functions/` and `lib/server.js`.
+- **Lectures**: open a lecture to edit any field (title, series, description, faculty, date, status, Unlisted YouTube link, chapters, case and question). **+ Add lecture** creates a new session. Status **Hidden** takes a lecture off the site; added lectures can be deleted and built-in ones reset to their original text. Changes appear on the site within about a minute, with no redeploy.
+- **Conference**: edit everything on the conference page (title, date, venue, booking link, programme, speakers, travel, extras, FAQs). Saved details are swapped into the page by `functions/conference/_middleware.js`; **Reset to original** returns to `content/conference.json`.
+- Data lives in the Cloudflare D1 database `iconnectsem-db`, bound to the project as `DB` (tables: registrations, content, attempts). Server code is in `functions/` and `lib/` (`lib/conference.js` holds the conference fields and templates, used by both the build and the live site).
+- Default conference text: edit `content/conference.json` and rebuild (needs Node, which the build already uses).
 - Local testing: `npx wrangler pages dev site --d1 DB=local-test --binding ADMIN_PASSWORD=some-test-value`

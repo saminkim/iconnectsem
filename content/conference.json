@@ -1,0 +1,239 @@
+{
+  "badge": "Details to be confirmed",
+  "title": "1st Annual iConnectSEM Conference 2027",
+  "date": "Saturday 12 June 2027",
+  "date_tbc": true,
+  "city": "Manchester",
+  "city_tbc": true,
+  "register_label": "Register interest",
+  "register_url": "",
+  "expect_title": "One day. Learn, practise and connect.",
+  "expect_text": "A face-to-face meeting for healthcare professionals and students interested in sport and exercise medicine, built around keynotes, hands-on workshops and time to meet the people shaping the field.",
+  "highlights": [
+    {
+      "title": "Keynotes",
+      "text": "Leaders in sport and exercise medicine, radiology and surgery."
+    },
+    {
+      "title": "Live ultrasound",
+      "text": "Demonstrations of dynamic musculoskeletal scanning."
+    },
+    {
+      "title": "Workshops",
+      "text": "Examination, MRI interpretation and rehabilitation in small groups."
+    },
+    {
+      "title": "Careers and networking",
+      "text": "Meet faculty and peers across universities and professions."
+    }
+  ],
+  "audience_title": "Open to all healthcare professionals and students.",
+  "audience": [
+    "Medical students",
+    "Physiotherapy students",
+    "Sport science and rehabilitation students",
+    "Foundation and specialty doctors",
+    "GPs with an interest in sport",
+    "Sport and exercise medicine physicians",
+    "Musculoskeletal radiologists",
+    "Orthopaedic surgeons",
+    "Physiotherapists",
+    "Sports rehabilitators and sports scientists"
+  ],
+  "stats": [
+    {
+      "value": "250",
+      "label": "Delegates (target)"
+    },
+    {
+      "value": "20+",
+      "label": "Speakers"
+    },
+    {
+      "value": "8",
+      "label": "Workshops"
+    },
+    {
+      "value": "1",
+      "label": "Day"
+    }
+  ],
+  "programme_note": "Indicative timings and sessions. The final programme will be published once faculty are confirmed.",
+  "programme": [
+    {
+      "time": "08:30",
+      "title": "Registration and coffee",
+      "room": "Foyer",
+      "stream": "connect",
+      "who": ""
+    },
+    {
+      "time": "09:15",
+      "title": "Welcome and opening remarks",
+      "room": "Main hall",
+      "stream": "learn",
+      "who": "Programme leadership"
+    },
+    {
+      "time": "09:30",
+      "title": "Keynote: The multidisciplinary team in elite sport",
+      "room": "Main hall",
+      "stream": "learn",
+      "who": "Keynote speaker TBC"
+    },
+    {
+      "time": "10:30",
+      "title": "Shoulder and elbow: from examination to imaging",
+      "room": "Main hall",
+      "stream": "learn",
+      "who": "Faculty TBC"
+    },
+    {
+      "time": "10:30",
+      "title": "Live ultrasound demonstration: shoulder",
+      "room": "Room 2",
+      "stream": "practise",
+      "who": "Faculty TBC"
+    },
+    {
+      "time": "11:30",
+      "title": "Clinical examination workshop: knee and hip",
+      "room": "Skills lab",
+      "stream": "practise",
+      "who": "Faculty TBC"
+    },
+    {
+      "time": "12:30",
+      "title": "Lunch and exhibition",
+      "room": "Exhibition hall",
+      "stream": "connect",
+      "who": ""
+    },
+    {
+      "time": "13:30",
+      "title": "MRI interpretation workshop",
+      "room": "Room 2",
+      "stream": "practise",
+      "who": "Faculty TBC"
+    },
+    {
+      "time": "13:30",
+      "title": "Bone stress injuries and the female athlete",
+      "room": "Main hall",
+      "stream": "learn",
+      "who": "Faculty TBC"
+    },
+    {
+      "time": "14:30",
+      "title": "Rehabilitation and return to play workshop",
+      "room": "Skills lab",
+      "stream": "practise",
+      "who": "Faculty TBC"
+    },
+    {
+      "time": "15:30",
+      "title": "Careers in sport and exercise medicine: panel",
+      "room": "Main hall",
+      "stream": "connect",
+      "who": "Panel TBC"
+    },
+    {
+      "time": "16:30",
+      "title": "Closing keynote",
+      "room": "Main hall",
+      "stream": "learn",
+      "who": "Keynote speaker TBC"
+    },
+    {
+      "time": "17:15",
+      "title": "Networking reception",
+      "room": "Foyer",
+      "stream": "connect",
+      "who": ""
+    }
+  ],
+  "speakers_note": "Speakers are invited by the programme committee and will be announced in stages.",
+  "speakers": [
+    {
+      "name": "Speaker to be announced",
+      "role": "Keynote · Sport and exercise medicine"
+    },
+    {
+      "name": "Speaker to be announced",
+      "role": "Keynote · Musculoskeletal radiology"
+    },
+    {
+      "name": "Speaker to be announced",
+      "role": "Orthopaedic surgery"
+    },
+    {
+      "name": "Speaker to be announced",
+      "role": "Physiotherapy and rehabilitation"
+    }
+  ],
+  "venue_text": "Venue name and address to be confirmed: a participating university or conference centre with good rail links.",
+  "travel": [
+    {
+      "label": "Rail",
+      "text": "Nearest station and walking time TBC"
+    },
+    {
+      "label": "Tram and bus",
+      "text": "Local routes TBC"
+    },
+    {
+      "label": "Air",
+      "text": "Nearest airport and transfer TBC"
+    },
+    {
+      "label": "Accommodation",
+      "text": "Partner hotels and any delegate rate TBC"
+    }
+  ],
+  "extras": [
+    {
+      "kicker": "Evening",
+      "title": "Networking reception",
+      "text": "Drinks and conversation with faculty, representatives and delegates from across the network. 17:15 onwards. Details TBC."
+    },
+    {
+      "kicker": "Morning",
+      "title": "Conference 5k run",
+      "text": "An optional, free 5k before registration opens. Route and timing TBC."
+    }
+  ],
+  "partners_text": "Sponsorship helps keep student places free or affordable. Sponsors have no influence on educational content, clinical recommendations or faculty independence.",
+  "faq_lead": "The programme is reviewed by Dr Sam Kim with the programme leadership and student representatives.",
+  "faq": [
+    {
+      "q": "Who can attend?",
+      "a": "All healthcare professionals and students with an interest in sport and exercise medicine."
+    },
+    {
+      "q": "When will registration open?",
+      "a": "Registration opens once the date and venue are confirmed. Register your interest to be told first."
+    },
+    {
+      "q": "Will the conference carry CPD?",
+      "a": "CPD accreditation will be applied for. Details to be confirmed."
+    },
+    {
+      "q": "Is lunch included?",
+      "a": "Refreshments and lunch are planned to be provided. To be confirmed."
+    },
+    {
+      "q": "Will sessions be recorded?",
+      "a": "Selected keynotes may be recorded and added to the lecture library for members. To be confirmed."
+    },
+    {
+      "q": "Is the venue accessible?",
+      "a": "We will choose a fully accessible venue and publish access information with the venue details."
+    },
+    {
+      "q": "How can my organisation sponsor or exhibit?",
+      "a": "Sponsorship and exhibition packages will be available. Sponsors have no influence on educational content."
+    }
+  ],
+  "book_title": "Book your place.",
+  "book_text": "Registration opens once details are confirmed. Register your interest to hear first about dates and keynote announcements."
+}

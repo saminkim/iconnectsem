@@ -1,261 +1,350 @@
-// iConnectSEM — shared site script
+// iConnectSEM — site script
 (function () {
   "use strict";
-
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let MODULES = [];
-  try { MODULES = JSON.parse($("modules-data").textContent); } catch (e) {}
-
-  const CHAPTERS = [
-    { min: 0, label: "Introduction and learning objectives" },
-    { min: 5, label: "Anatomy and biomechanics" },
-    { min: 15, label: "Clinical presentation and examination" },
-    { min: 25, label: "Imaging findings and interpretation" },
-    { min: 35, label: "Management, rehabilitation and return to play" },
-    { min: 45, label: "Interactive clinical and imaging cases" },
-    { min: 55, label: "Questions and key learning points" }
-  ];
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const readJSON = (id) => { try { return JSON.parse($(id).textContent); } catch (e) { return null; } };
+  const DATA = readJSON("site-data") || { lectures: [] };
+  const LECTURES = DATA.lectures;
+  const byId = (id) => LECTURES.find((l) => l.id === id);
+  const fmt = (s) => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(x).padStart(2, "0"); };
   const ICON = {
-    play: '<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
-    mark: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg>'
+    play: '<svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    mark: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg>',
+    img: '<svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>'
   };
 
-  // ---------------------------------------------------------------------
-  // STATE (this browser only, until accounts are added)
-  // ---------------------------------------------------------------------
-  const KEY = "iconnectsem_state_v2";
-  let state = { saved: [1], completed: [], answered: [] };
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) state = Object.assign(state, s); } catch (e) {}
-  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  // -------------------------------------------------------------------
+  // STATE — kept in this browser until member accounts are added
+  // -------------------------------------------------------------------
+  const KEY = "iconnectsem_state_v3";
+  let S = { saved: ["session-01"], completed: [], answered: [], progress: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch (e) {}
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const pct = (id) => { if (S.completed.includes(id)) return 100; const p = S.progress[id]; return p && p.d ? Math.min(100, Math.round((p.max / p.d) * 100)) : 0; };
+  const inProgress = (id) => !S.completed.includes(id) && pct(id) > 0;
 
-  // ---------------------------------------------------------------------
-  // TOAST
-  // ---------------------------------------------------------------------
   function toast(msg) {
-    const box = $("toast-container");
-    if (!box) return;
+    const box = $("toast-container"); if (!box) return;
     const el = document.createElement("div");
-    el.className = "px-5 py-3 rounded-full bg-paper text-night text-sm font-medium shadow-2xl transition-all duration-500 opacity-0 translate-y-2";
-    el.textContent = msg;
-    box.appendChild(el);
+    el.className = "px-5 py-3 rounded-full bg-ink text-white text-sm font-medium shadow-2xl transition-all duration-500 opacity-0 translate-y-2";
+    el.textContent = msg; box.appendChild(el);
     requestAnimationFrame(() => el.classList.remove("opacity-0", "translate-y-2"));
     setTimeout(() => { el.classList.add("opacity-0", "translate-y-2"); setTimeout(() => el.remove(), 500); }, 2600);
   }
 
-  // ---------------------------------------------------------------------
-  // LAYERS (modals and drawer)
-  // ---------------------------------------------------------------------
-  let lastFocus = null;
-  function openLayer(id) {
-    const el = $(id);
-    lastFocus = document.activeElement;
-    el.classList.add("is-open");
-    document.body.style.overflow = "hidden";
-    setTimeout(() => { const f = el.querySelector("button, input, select, a[href]"); if (f) f.focus({ preventScroll: true }); }, 60);
-  }
-  function closeLayer(id) {
-    const el = $(id);
-    if (!el || !el.classList.contains("is-open")) return;
-    el.classList.remove("is-open");
-    if (!document.querySelector(".layer.is-open")) document.body.style.overflow = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-  }
+  // -------------------------------------------------------------------
+  // CARDS, COUNTS AND PROGRESS
+  // -------------------------------------------------------------------
+  const ph = (desc, tag) => `<div class="ph" role="img" aria-label="${esc(desc)}">${ICON.img}<div class="ph-inner"><span class="ph-tag">${tag}</span><span class="ph-desc">${esc(desc)}</span></div></div>`;
+  const cardHTML = (L) => `
+    <article class="lcard group" data-lid="${L.id}">
+      <div class="lcard-media">${L.yt ? `<img src="https://i.ytimg.com/vi/${L.yt}/hqdefault.jpg" alt="" loading="lazy" decoding="async" />` : ph(L.image_note, "Thumbnail placeholder")}
+        <button type="button" class="absolute inset-0" data-action="play" data-id="${L.id}" aria-label="Open ${esc(L.title)}"></button>
+        <span class="lcard-play pointer-events-none">${ICON.play}</span>
+        <button type="button" class="save-btn" data-action="save" data-id="${L.id}" data-save-btn="${L.id}" aria-label="Save ${esc(L.title)}">${ICON.mark}</button>
+        <div class="lcard-progress" data-progress="${L.id}"><span style="width:0%"></span></div>
+      </div>
+      <div class="pt-4">
+        <div class="flex items-center gap-2 text-xs text-mute"><span class="font-semibold tracking-wider uppercase">${L.code}</span><span>·</span><span>${S.completed.includes(L.id) ? '<span class="text-[#1E7A46] font-semibold">Completed</span>' : pct(L.id) ? pct(L.id) + "% watched" : "60 min"}</span></div>
+        <h3 class="mt-2 font-display font-semibold text-xl tracking-tight leading-snug"><button type="button" data-action="play" data-id="${L.id}" class="text-left hover:text-accent transition">${esc(L.title)}</button></h3>
+        <p class="mt-1.5 text-sm text-mute">${esc(L.focus)}</p>
+      </div>
+    </article>`;
 
-  // ---------------------------------------------------------------------
-  // VAULT
-  // ---------------------------------------------------------------------
-  function syncCounts() {
-    document.querySelectorAll("[data-vault-count]").forEach((el) => (el.textContent = state.saved.length));
-    document.querySelectorAll("[data-save-btn]").forEach((btn) => {
-      const saved = state.saved.includes(Number(btn.dataset.saveBtn));
-      btn.classList.toggle("is-saved", saved);
-      btn.setAttribute("aria-pressed", saved ? "true" : "false");
-    });
+  function syncUI() {
+    $$("[data-vault-count]").forEach((el) => (el.textContent = S.saved.length));
+    $$("[data-save-btn]").forEach((b) => { const on = S.saved.includes(b.dataset.saveBtn); b.classList.toggle("is-saved", on); b.setAttribute("aria-pressed", String(on)); });
+    $$("[data-progress]").forEach((el) => { const p = pct(el.dataset.progress); el.firstElementChild.style.width = p + "%"; el.style.opacity = p ? "1" : "0"; });
+    renderLibrary(); renderVault();
   }
   function toggleSave(id) {
-    if (!MODULES.find((m) => m.id === id)) return;
-    if (state.saved.includes(id)) { state.saved = state.saved.filter((x) => x !== id); toast("Removed from My Vault"); }
-    else { state.saved.push(id); toast("Saved to My Vault"); }
-    persist(); syncCounts(); renderVault();
-    if ($("library-grid") && libTab === "saved") renderLibrary();
-  }
-  function renderVault() {
-    const list = $("vault-list");
-    if (!list) return;
-    const done = state.completed.length, n = MODULES.length || 6;
-    $("vault-completed-text").textContent = `${done} of ${n}`;
-    $("vault-completed-bar").style.width = `${Math.round((done / n) * 100)}%`;
-    $("vault-cases").textContent = `${state.answered.length} of ${n}`;
-    const saved = MODULES.filter((m) => state.saved.includes(m.id));
-    list.innerHTML = saved.length ? saved.map((m) => `
-      <div class="flex items-center gap-4 p-3 rounded-xl bg-raised border border-white/10">
-        <img src="${m.img}" alt="" class="w-14 h-14 rounded-lg object-cover opacity-80" />
-        <div class="min-w-0 flex-1">
-          <div class="text-[11px] tracking-wider uppercase text-mute">${m.code}</div>
-          <div class="font-display font-semibold truncate">${esc(m.title)}</div>
-        </div>
-        <button type="button" data-action="play" data-id="${m.id}" class="btn btn-sm bg-paper text-night">Open</button>
-        <button type="button" data-action="save" data-id="${m.id}" class="icon-btn w-8 h-8 text-xs" aria-label="Remove ${esc(m.title)}">✕</button>
-      </div>`).join("") : `<p class="text-sm text-mute">Nothing saved yet. Use the bookmark on any lecture.</p>`;
+    if (!byId(id)) return;
+    if (S.saved.includes(id)) { S.saved = S.saved.filter((x) => x !== id); toast("Removed from My Vault"); }
+    else { S.saved.push(id); toast("Saved to My Vault"); }
+    persist(); syncUI(); syncTheatreButtons();
   }
 
-  // ---------------------------------------------------------------------
-  // LECTURE LIBRARY (lectures page)
-  // ---------------------------------------------------------------------
-  let libTab = "all";
-  const posterHTML = (m) => `
-    <article class="poster is-in-grid">
-      <div class="poster-media"><img src="${m.img}" alt="" loading="lazy" decoding="async" /></div><div class="poster-shade"></div>
-      <button type="button" class="poster-open" data-action="play" data-id="${m.id}" aria-label="Open ${esc(m.title)}">
-        <span class="poster-play">${ICON.play}</span>
-        <span class="kicker text-paper/70">${m.code} · 60 min${state.completed.includes(m.id) ? ' · <span class="text-emerald-300">Completed</span>' : ""}</span>
-        <span class="mt-2 block font-display font-semibold text-xl sm:text-2xl leading-tight tracking-tight">${esc(m.title)}</span>
-        <span class="mt-2 block text-sm text-mute">${esc(m.focus)}</span>
-      </button>
-      <button type="button" class="save-btn" data-action="save" data-id="${m.id}" data-save-btn="${m.id}" aria-label="Save ${esc(m.title)}">${ICON.mark}</button>
-    </article>`;
+  // Lectures page filter
+  let lf = "all";
   function renderLibrary() {
-    const grid = $("library-grid");
-    if (!grid) return;
-    document.querySelectorAll("[data-ltab]").forEach((b) => b.classList.toggle("is-on", b.dataset.ltab === libTab));
-    const q = ($("library-search").value || "").trim().toLowerCase();
-    const list = MODULES.filter((m) => (libTab !== "saved" || state.saved.includes(m.id)) && (!q || `${m.title} ${m.focus}`.toLowerCase().includes(q)));
-    grid.innerHTML = list.length ? list.map(posterHTML).join("")
-      : `<div class="col-span-full py-20 text-center border-y border-white/10"><div class="font-display text-2xl">No lectures to show</div><p class="text-sm text-mute mt-2">Save a lecture or clear your search.</p></div>`;
-    grid.querySelectorAll(".poster").forEach((el, i) => { el.style.opacity = "0"; el.style.transform = "translateY(16px)"; el.style.transition = `opacity 700ms cubic-bezier(.16,1,.3,1) ${i * 60}ms, transform 700ms cubic-bezier(.16,1,.3,1) ${i * 60}ms`; requestAnimationFrame(() => requestAnimationFrame(() => { el.style.opacity = ""; el.style.transform = ""; })); });
-    syncCounts();
+    const grid = $("library-grid"); if (!grid) return;
+    $$("[data-action=lfilter]").forEach((b) => b.classList.toggle("is-on", b.dataset.f === lf));
+    const q = (($("library-search") || {}).value || "").trim().toLowerCase();
+    let shown = 0;
+    $$(".lcard", grid).forEach((card) => {
+      const L = byId(card.dataset.lid), id = L.id;
+      const ok = (lf === "all" || (lf === "saved" && S.saved.includes(id)) || (lf === "progress" && inProgress(id)) || (lf === "done" && S.completed.includes(id)))
+        && (!q || (L.title + " " + L.focus).toLowerCase().includes(q));
+      card.classList.toggle("hidden", !ok); if (ok) shown++;
+    });
+    $("library-empty").classList.toggle("hidden", shown > 0);
   }
 
-  // ---------------------------------------------------------------------
-  // LECTURE STUDIO (preview player)
-  // ---------------------------------------------------------------------
-  let active = null, tab = "overview", playing = false, minute = 0, timer = null;
-  function openStudio(id) {
-    const m = MODULES.find((x) => x.id === id);
-    if (!m) return;
-    active = m; tab = "overview"; minute = 0; playing = false; clearInterval(timer);
-    $("studio-img").src = m.img;
-    $("studio-code").textContent = `${m.code} · 60 min`;
-    $("studio-title").textContent = m.title;
-    $("studio-scrubber").value = 0;
-    $("studio-play-btn").textContent = "▶ Play preview";
-    syncComplete(); updateTime(); renderStudioTab();
-    closeLayer("vault-drawer");
-    openLayer("studio-modal");
+  // Vault page
+  function renderVault() {
+    if (!document.querySelector("[data-vgrid]")) return;
+    const sets = {
+      progress: LECTURES.filter((L) => inProgress(L.id)).sort((a, b) => ((S.progress[b.id] || {}).at || 0) - ((S.progress[a.id] || {}).at || 0)),
+      saved: LECTURES.filter((L) => S.saved.includes(L.id)),
+      done: LECTURES.filter((L) => S.completed.includes(L.id))
+    };
+    Object.entries(sets).forEach(([k, list]) => {
+      document.querySelector(`[data-vgrid="${k}"]`).innerHTML = list.map(cardHTML).join("");
+      document.querySelector(`[data-vempty="${k}"]`).classList.toggle("hidden", list.length > 0);
+      document.querySelector(`[data-vcount="${k}"]`).textContent = list.length ? list.length + (list.length === 1 ? " lecture" : " lectures") : "";
+    });
+    const stat = (k, v) => { const el = document.querySelector(`[data-stat="${k}"]`); if (el) el.textContent = v; };
+    stat("done", sets.done.length); stat("progress", sets.progress.length); stat("saved", sets.saved.length); stat("cases", S.answered.length);
+    $$("[data-vgrid] [data-save-btn]").forEach((b) => b.classList.toggle("is-saved", S.saved.includes(b.dataset.saveBtn)));
+    $$("[data-vgrid] [data-progress]").forEach((el) => { const p = pct(el.dataset.progress); el.firstElementChild.style.width = p + "%"; el.style.opacity = p ? "1" : "0"; });
   }
-  function closeStudio() { playing = false; clearInterval(timer); closeLayer("studio-modal"); }
-  function togglePlay() {
-    playing = !playing;
-    $("studio-play-btn").textContent = playing ? "❚❚ Pause" : "▶ Play preview";
-    clearInterval(timer);
-    if (playing) timer = setInterval(() => { if (minute < 60) { minute++; $("studio-scrubber").value = minute; updateTime(); } else togglePlay(); }, 1000);
+
+  // -------------------------------------------------------------------
+  // LECTURE THEATRE — full-screen player with YouTube chapters
+  // -------------------------------------------------------------------
+  let T = { L: null, tab: "chapters", player: null, timer: null, lastChapter: -1 };
+  let ytReady = null;
+  function loadYT() {
+    if (ytReady) return ytReady;
+    ytReady = new Promise((res) => {
+      if (window.YT && window.YT.Player) return res();
+      window.onYouTubeIframeAPIReady = res;
+      const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true; document.head.appendChild(s);
+    });
+    return ytReady;
   }
-  function updateTime() {
-    $("studio-time").textContent = `${String(minute).padStart(2, "0")}:00 / 60:00`;
-    let ch = CHAPTERS[0];
-    CHAPTERS.forEach((c) => { if (minute >= c.min) ch = c; });
-    $("studio-chapter").textContent = ch.label;
+  function openTheatre(id, at, push) {
+    const L = byId(id); if (!L) return;
+    T.L = L; T.tab = "chapters"; T.lastChapter = -1;
+    $("t-code").textContent = `${L.code} · 60 min`;
+    $("t-title-bar").textContent = L.title;
+    $("t-title").textContent = L.title;
+    $("t-meta").textContent = [L.date_label, L.speakers].filter(Boolean).join(" · ");
+    destroyPlayer();
+    const host = $("yt-host"); host.innerHTML = '<div id="yt-frame" class="w-full h-full"></div>';
+    $("t-placeholder").classList.toggle("hidden", !!L.yt);
+    $("t-ph-msg").innerHTML = L.status === "published"
+      ? "The unlisted YouTube recording plays here.<br><span class='text-white/40'>Add the video link for this lecture in content/lectures.json.</span>"
+      : "Recording available after the live session.<br><span class='text-white/40'>" + esc(L.date_label) + "</span>";
+    const resume = at != null ? at : (S.progress[id] && !S.completed.includes(id) ? Math.max(0, (S.progress[id].t || 0) - 3) : 0);
+    if (L.yt) {
+      loadYT().then(() => {
+        T.player = new YT.Player("yt-frame", {
+          host: "https://www.youtube-nocookie.com", videoId: L.yt, width: "100%", height: "100%",
+          playerVars: { rel: 0, modestbranding: 1, playsinline: 1, start: Math.floor(resume), autoplay: 1 },
+          events: { onReady: () => { T.timer = setInterval(tick, 1000); } }
+        });
+      });
+    }
+    renderPanel(); syncTheatreButtons(); updateBar();
+    const el = $("theatre"); el.classList.add("is-open"); el.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (push !== false && location.hash !== "#" + id) history.pushState({ lecture: id }, "", "#" + id);
+    setTimeout(() => $$("#theatre [data-action=close-theatre]")[0].focus({ preventScroll: true }), 80);
   }
-  function syncComplete() {
-    const done = state.completed.includes(active.id), b = $("studio-complete-btn");
-    b.textContent = done ? "Completed ✓" : "Mark complete";
-    b.classList.toggle("is-done", done);
+  function destroyPlayer() { clearInterval(T.timer); T.timer = null; if (T.player && T.player.destroy) { try { T.player.destroy(); } catch (e) {} } T.player = null; }
+  function closeTheatre(fromPop) {
+    const el = $("theatre"); if (!el.classList.contains("is-open")) return;
+    destroyPlayer(); el.classList.remove("is-open"); el.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = ""; syncUI();
+    if (!fromPop && location.hash) history.pushState(null, "", location.pathname + location.search);
   }
-  function renderStudioTab() {
-    document.querySelectorAll("[data-stab]").forEach((b) => b.classList.toggle("is-on", b.dataset.stab === tab));
-    const box = $("studio-tab-content");
-    if (tab === "overview") {
-      box.innerHTML = `<p class="text-mute leading-relaxed"><span class="text-paper font-medium">Focus.</span> ${esc(active.focus)}</p>
-        <ol class="mt-5 border-t border-white/10">${CHAPTERS.map((c) => `
-          <li><button type="button" data-action="jump" data-min="${c.min}" class="w-full text-left py-3.5 border-b border-white/10 text-[15px] flex items-center gap-5 hover:text-accent transition">
-            <span class="font-mono text-xs text-mute w-12">${String(c.min).padStart(2, "0")}:00</span><span>${c.label}</span></button></li>`).join("")}</ol>`;
+  function tick() {
+    const p = T.player; if (!p || !p.getCurrentTime) return;
+    const t = p.getCurrentTime() || 0, d = p.getDuration() || 0, id = T.L.id;
+    const rec = S.progress[id] || { t: 0, d: 0, max: 0 };
+    rec.t = t; rec.d = d; rec.max = Math.max(rec.max || 0, t); rec.at = Date.now(); S.progress[id] = rec;
+    if (d && rec.max / d >= 0.9 && !S.completed.includes(id)) { S.completed.push(id); toast("Lecture complete"); syncTheatreButtons(); }
+    persist(); updateBar(); highlightChapter(t);
+  }
+  function updateBar() { const p = T.L ? pct(T.L.id) : 0; $("t-bar").style.width = p + "%"; $("t-pct").textContent = p + "%"; }
+  function highlightChapter(t) {
+    const ch = T.L.chapters; let idx = 0;
+    ch.forEach((c, i) => { if (t >= c.t) idx = i; });
+    if (idx === T.lastChapter) return; T.lastChapter = idx;
+    $$("#t-panel .chapter").forEach((b, i) => b.classList.toggle("is-current", i === idx));
+  }
+  function seek(secs) {
+    if (T.player && T.player.seekTo) { T.player.seekTo(secs, true); T.player.playVideo(); highlightChapter(secs); }
+    else { T.lastChapter = -1; highlightChapter(secs); }
+  }
+  function renderPanel() {
+    const L = T.L, box = $("t-panel");
+    $$("#theatre [data-action=t-tab]").forEach((b) => b.classList.toggle("is-on", b.dataset.tab === T.tab));
+    if (T.tab === "chapters") {
+      box.innerHTML = (L.planned ? '<p class="px-3 pb-3 text-xs text-white/45">Planned structure. Exact timestamps are added from the YouTube description once the recording is published.</p>' : "") +
+        L.chapters.map((c) => `<button type="button" class="chapter" data-action="seek" data-t="${c.t}"><span class="t">${fmt(c.t)}</span><span>${esc(c.label)}</span></button>`).join("");
+      T.lastChapter = -1; highlightChapter(T.player && T.player.getCurrentTime ? T.player.getCurrentTime() : 0);
+    } else if (T.tab === "case") {
+      const q = L.quiz;
+      box.innerHTML = `<div class="p-4 rounded-xl bg-white/5 text-[14px] leading-relaxed text-white/85"><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-white/45 mb-2">Anonymised case</div>${esc(L.case)}</div>
+        <div class="mt-5 text-[14px] font-medium">${esc(q.q)}</div>
+        <div class="mt-3 space-y-2">${q.options.map((o, i) => `<button type="button" data-action="answer" data-idx="${i}" class="w-full text-left p-3.5 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/5 text-[14px] text-white/85 transition"><span class="font-mono text-xs text-white/40 mr-3">${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`).join("")}</div>
+        <div id="t-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>`;
     } else {
-      const q = active.quiz;
-      box.innerHTML = `<div class="p-5 rounded-xl bg-raised border border-white/10 text-[15px] leading-relaxed"><div class="kicker mb-2">Anonymised case</div>${esc(active.case)}</div>
-        <div class="mt-6 space-y-2.5"><div class="font-medium">${esc(q.q)}</div>
-          ${q.options.map((o, i) => `<button type="button" data-action="answer" data-idx="${i}" class="w-full text-left p-4 rounded-xl border border-white/10 hover:border-white/30 hover:bg-white/5 text-[15px] text-paper/90 transition"><span class="font-mono text-xs text-mute mr-3">${String.fromCharCode(65 + i)}</span>${esc(o)}</button>`).join("")}
-        </div><div id="studio-feedback" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>`;
+      box.innerHTML = `<div class="px-2 space-y-5 text-[14px] text-white/80 leading-relaxed">
+        <div><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-white/45 mb-1">Focus</div>${esc(L.focus)}</div>
+        <div><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-white/45 mb-1">Faculty</div>${esc(L.speakers)}</div>
+        <div><div class="text-[10px] font-bold tracking-[0.18em] uppercase text-white/45 mb-1">Series</div>${esc(L.series)}</div>
+        <p class="text-white/45 text-xs">All clinical images are anonymised. Recordings are shared for education only.</p></div>`;
     }
   }
-  function answer(idx) {
-    const ok = idx === active.quiz.correct, fb = $("studio-feedback");
-    fb.className = "mt-4 p-4 rounded-xl text-sm leading-relaxed " + (ok ? "bg-emerald-500/10 border border-emerald-400/30 text-emerald-200" : "bg-raised border border-white/10 text-paper/90");
-    fb.innerHTML = `<strong>${ok ? "Correct." : "Not quite."}</strong> ${esc(active.quiz.why)}`;
-    if (ok && !state.answered.includes(active.id)) { state.answered.push(active.id); persist(); renderVault(); }
+  function answer(i) {
+    const q = T.L.quiz, ok = i === q.correct, fb = $("t-feedback");
+    fb.className = "mt-4 p-4 rounded-xl text-sm leading-relaxed " + (ok ? "bg-emerald-500/15 text-emerald-200" : "bg-white/5 text-white/85");
+    fb.innerHTML = `<strong>${ok ? "Correct." : "Not quite."}</strong> ${esc(q.why)}`;
+    if (ok && !S.answered.includes(T.L.id)) { S.answered.push(T.L.id); persist(); }
   }
-  function toggleComplete() {
-    if (state.completed.includes(active.id)) state.completed = state.completed.filter((x) => x !== active.id);
-    else { state.completed.push(active.id); toast("Marked complete"); }
-    persist(); syncComplete(); renderVault(); if ($("library-grid")) renderLibrary();
+  function syncTheatreButtons() {
+    if (!T.L) return;
+    const saved = S.saved.includes(T.L.id), done = S.completed.includes(T.L.id);
+    $("t-save").classList.toggle("is-on", saved); $("t-save").setAttribute("aria-pressed", String(saved));
+    $("t-save").lastElementChild.textContent = saved ? "Saved" : "Save";
+    $("t-complete").classList.toggle("is-on", done); $("t-complete").textContent = done ? "Completed ✓" : "Mark complete";
   }
 
-  // ---------------------------------------------------------------------
-  // REGISTRATION
-  // ---------------------------------------------------------------------
+  // -------------------------------------------------------------------
+  // REGISTRATION MODAL
+  // -------------------------------------------------------------------
+  let lastFocus = null;
+  function openReg(which) {
+    switchReg(which || "student");
+    lastFocus = document.activeElement; $("reg-modal").classList.add("is-open"); document.body.style.overflow = "hidden";
+    setTimeout(() => { const f = $("reg-modal").querySelector("input"); if (f) f.focus({ preventScroll: true }); }, 80);
+  }
+  function closeReg() { const m = $("reg-modal"); if (!m.classList.contains("is-open")) return; m.classList.remove("is-open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus({ preventScroll: true }); }
   function switchReg(which) {
     $("reg-student").classList.toggle("hidden", which !== "student");
     $("reg-university").classList.toggle("hidden", which === "student");
-    document.querySelectorAll("[data-regtab]").forEach((b) => b.classList.toggle("is-on", b.dataset.regtab === which));
+    $$("[data-regtab]").forEach((b) => b.classList.toggle("is-on", b.dataset.regtab === which));
   }
 
-  // ---------------------------------------------------------------------
-  // MOTION: header, reveal, hero
-  // ---------------------------------------------------------------------
-  const header = $("site-header");
-  const onScroll = () => header && header.classList.toggle("is-solid", window.scrollY > 24 || !$("mobile-nav").classList.contains("hidden"));
-  window.addEventListener("scroll", onScroll, { passive: true });
+  // -------------------------------------------------------------------
+  // NETWORK: map and specialist web
+  // -------------------------------------------------------------------
+  const UNIS = readJSON("map-data") || [];
+  const COURSE = { med: "Medicine", physio: "Physiotherapy", sport: "Sport and exercise science", rehab: "Sport rehabilitation" };
+  let mapF = "all";
+  function filterMap(f) {
+    mapF = f;
+    $$("[data-action=mapf]").forEach((b) => b.classList.toggle("is-on", b.dataset.f === f));
+    let n = 0;
+    $$(".map-dot").forEach((d) => { const ok = f === "all" || d.dataset.tags.split(" ").includes(f); d.classList.toggle("is-dim", !ok); if (ok) n++; });
+    $$("#uni-list li").forEach((li) => li.classList.toggle("hidden", !(f === "all" || li.dataset.tags.split(" ").includes(f))));
+    const c = $("map-count"); if (c) { c.textContent = n; $("map-count-label").textContent = f === "all" ? "universities shown" : "universities with " + ({ rep: "an iConnectSEM representative" }[f] || COURSE[f].toLowerCase()); }
+  }
+  function selectUni(i) {
+    const u = UNIS[i]; if (!u) return;
+    $$(".map-dot").forEach((d) => d.classList.toggle("is-sel", Number(d.dataset.i) === i));
+    const tags = Object.keys(COURSE).filter((k) => u[k]).map((k) => `<span class="badge bg-white border border-ink/10">${COURSE[k]}</span>`).join(" ");
+    $("map-card").innerHTML = `<div class="kicker">${esc(u.city)}</div><h3 class="mt-2 font-display font-semibold text-2xl tracking-tight">${esc(u.name)}</h3>
+      <div class="mt-4 flex flex-wrap gap-2">${tags}</div>
+      ${u.rep ? `<div class="mt-6 pt-5 border-t border-ink/10 flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-accent"></span><span class="text-sm">iConnectSEM representative: <strong>${esc(u.rep)}</strong></span></div>`
+        : `<div class="mt-6 pt-5 border-t border-ink/10"><p class="text-sm text-mute">Not yet part of the network.</p><button type="button" data-action="join" data-tab="university" class="btn-dark btn-sm mt-4">Represent this university</button></div>`}`;
+  }
+  function setupMap() {
+    const svg = $("uk-map"); if (!svg) return;
+    const tip = $("map-tip");
+    const show = (d) => { const u = UNIS[Number(d.dataset.i)], r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+      tip.textContent = u.name; tip.style.left = ((u.x / vb.width) * r.width) + "px"; tip.style.top = ((u.y / vb.height) * r.height) + "px"; tip.classList.remove("hidden"); };
+    svg.addEventListener("mouseover", (ev) => { const d = ev.target.closest(".map-dot"); if (d) { show(d); d.setAttribute("r", d.dataset.tags.includes("rep") ? 8 : 6.5); } });
+    svg.addEventListener("mouseout", (ev) => { const d = ev.target.closest(".map-dot"); if (d) { tip.classList.add("hidden"); d.setAttribute("r", d.dataset.tags.includes("rep") ? 6 : 4.2); } });
+    svg.addEventListener("click", (ev) => { const d = ev.target.closest(".map-dot"); if (d) selectUni(Number(d.dataset.i)); });
+    svg.addEventListener("keydown", (ev) => { const d = ev.target.closest(".map-dot"); if (d && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); selectUni(Number(d.dataset.i)); } });
+    filterMap("all");
+  }
+  function setupWeb() {
+    const web = $("web"), data = readJSON("web-data"); if (!web || !data) return;
+    const focus = (n) => {
+      if (n == null) { web.classList.remove("is-focus"); $$(".is-hot", web).forEach((x) => x.classList.remove("is-hot")); return; }
+      const nb = new Set([n]);
+      $$(".web-edge", web).forEach((p) => { const a = +p.dataset.a, b = +p.dataset.b, hot = a === n || b === n; p.classList.toggle("is-hot", hot); if (hot) { nb.add(a); nb.add(b); } });
+      $$(".web-node", web).forEach((g) => g.classList.toggle("is-hot", nb.has(+g.dataset.n)));
+      web.classList.add("is-focus");
+    };
+    web.addEventListener("mouseover", (ev) => { const g = ev.target.closest(".web-node"); focus(g ? +g.dataset.n : null); });
+    web.addEventListener("mouseleave", () => focus(null));
+    web.addEventListener("focusin", (ev) => { const g = ev.target.closest(".web-node"); if (g) focus(+g.dataset.n); });
+    web.addEventListener("focusout", () => focus(null));
+    web.addEventListener("click", (ev) => { const g = ev.target.closest(".web-node"); focus(g ? +g.dataset.n : null); });
+  }
 
+  // -------------------------------------------------------------------
+  // PAGE TRANSITIONS (preview switcher + slide direction)
+  // -------------------------------------------------------------------
+  const ORDER = ["/", "/lectures/", "/conference/", "/network/", "/vault/"];
+  function setVT(v) {
+    document.documentElement.dataset.vt = v;
+    try { localStorage.setItem("iconnectsem_vt", v); } catch (e) {}
+    $$("[data-action=vt]").forEach((b) => b.classList.toggle("is-on", b.dataset.vt === v));
+  }
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest("a[href^='/']"); if (!a || ev.metaKey || ev.ctrlKey) return;
+    const from = ORDER.indexOf(location.pathname), to = ORDER.indexOf(new URL(a.href).pathname);
+    const dir = to >= 0 && from >= 0 && to < from ? "back" : "fwd";
+    document.documentElement.dataset.dir = dir;
+    try { sessionStorage.setItem("iconnectsem_dir", dir); } catch (e) {}
+  }, true);
+
+  // -------------------------------------------------------------------
+  // MOTION AND LAYOUT
+  // -------------------------------------------------------------------
+  const header = $("site-header");
+  const onScroll = () => header && header.classList.toggle("is-solid", window.scrollY > 16 || !$("mobile-nav").classList.contains("hidden"));
+  window.addEventListener("scroll", onScroll, { passive: true });
   function setupReveal() {
-    const items = document.querySelectorAll("[data-reveal]");
+    const items = $$("[data-reveal]");
     if (!("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("is-in")); return; }
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
     items.forEach((el) => io.observe(el));
   }
 
-  // ---------------------------------------------------------------------
+  // -------------------------------------------------------------------
   // EVENTS
-  // ---------------------------------------------------------------------
+  // -------------------------------------------------------------------
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-action]");
-    if (!t) { if (e.target.matches("[data-backdrop]")) { closeStudio(); closeLayer("reg-modal"); closeLayer("vault-drawer"); } return; }
-    const id = Number(t.dataset.id);
+    if (!t) { if (e.target.matches("[data-backdrop]")) closeReg(); return; }
+    const id = t.dataset.id;
     switch (t.dataset.action) {
-      case "play": openStudio(id); break;
-      case "save": toggleSave(id); break;
-      case "vault": renderVault(); openLayer("vault-drawer"); break;
-      case "close-vault": closeLayer("vault-drawer"); break;
-      case "join": switchReg(t.dataset.tab || "student"); openLayer("reg-modal"); break;
-      case "close-reg": closeLayer("reg-modal"); break;
-      case "regtab": switchReg(t.dataset.regtab); break;
-      case "copy-pitch":
-        if (navigator.clipboard) navigator.clipboard.writeText($("pitch-text").innerText.trim()).then(() => toast("Message copied"), () => toast("Select the text to copy it"));
-        break;
-      case "close-studio": closeStudio(); break;
-      case "toggle-play": togglePlay(); break;
-      case "stab": tab = t.dataset.stab; renderStudioTab(); break;
-      case "jump": minute = Number(t.dataset.min); $("studio-scrubber").value = minute; updateTime(); if (!playing) togglePlay(); break;
+      case "play": openTheatre(id, t.dataset.at != null ? Number(t.dataset.at) : null); break;
+      case "save": e.stopPropagation(); toggleSave(id); break;
+      case "close-theatre": closeTheatre(); break;
+      case "t-tab": T.tab = t.dataset.tab; renderPanel(); break;
+      case "seek": seek(Number(t.dataset.t)); break;
       case "answer": answer(Number(t.dataset.idx)); break;
-      case "complete": toggleComplete(); break;
-      case "ltab": libTab = t.dataset.ltab; renderLibrary(); break;
+      case "t-save": toggleSave(T.L.id); break;
+      case "t-complete":
+        if (S.completed.includes(T.L.id)) S.completed = S.completed.filter((x) => x !== T.L.id); else { S.completed.push(T.L.id); toast("Marked complete"); }
+        persist(); syncTheatreButtons(); updateBar(); break;
+      case "join": openReg(t.dataset.tab); break;
+      case "close-reg": closeReg(); break;
+      case "regtab": switchReg(t.dataset.regtab); break;
+      case "copy-pitch": if (navigator.clipboard) navigator.clipboard.writeText($("pitch-text").innerText.trim()).then(() => toast("Message copied"), () => toast("Select the text to copy it")); break;
+      case "lfilter": lf = t.dataset.f; renderLibrary(); break;
+      case "stream": $$("[data-action=stream]").forEach((b) => b.classList.toggle("is-on", b === t)); $$("#programme-list > li").forEach((li) => li.classList.toggle("hidden", !(t.dataset.s === "all" || li.dataset.stream === t.dataset.s))); break;
+      case "mapf": filterMap(t.dataset.f); break;
       case "rail": { const r = $("rail"); if (r) r.scrollBy({ left: Number(t.dataset.dir) * r.clientWidth * 0.8, behavior: "smooth" }); break; }
+      case "vt": setVT(t.dataset.vt); toast("Now move between Lectures, Conference and Network"); break;
+      case "vt-hide": $("vt-switcher").remove(); break;
       case "menu": { const n = $("mobile-nav"); n.classList.toggle("hidden"); t.setAttribute("aria-expanded", String(!n.classList.contains("hidden"))); onScroll(); break; }
     }
   });
-  document.addEventListener("input", (e) => {
-    if (e.target.id === "studio-scrubber") { minute = Number(e.target.value); updateTime(); }
-    if (e.target.id === "library-search") renderLibrary();
-  });
+  document.addEventListener("input", (e) => { if (e.target.id === "library-search") renderLibrary(); });
   document.addEventListener("submit", (e) => {
-    const form = e.target.closest("[data-reg-form]");
-    if (!form) return;
-    e.preventDefault(); form.reset(); closeLayer("reg-modal");
-    toast("Thank you. We'll be in touch when registration opens.");
+    const form = e.target.closest("[data-reg-form]"); if (!form) return;
+    e.preventDefault(); form.reset(); closeReg(); toast("Thank you. We'll be in touch when registration opens.");
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeStudio(); closeLayer("reg-modal"); closeLayer("vault-drawer"); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if ($("theatre").classList.contains("is-open")) closeTheatre(); else closeReg(); } });
+  window.addEventListener("popstate", () => { const id = location.hash.slice(1); if (byId(id)) openTheatre(id, null, false); else closeTheatre(true); });
 
   document.addEventListener("DOMContentLoaded", () => {
-    syncCounts(); renderLibrary(); renderVault(); setupReveal(); onScroll();
-    requestAnimationFrame(() => document.body.classList.add("is-loaded"));
+    setVT(document.documentElement.dataset.vt || "morph");
+    $$("[data-action=stream][data-s=all]").forEach((b) => b.classList.add("is-on"));
+    syncUI(); setupReveal(); setupMap(); setupWeb(); onScroll();
+    const id = location.hash.slice(1); if (byId(id)) openTheatre(id, null, false);
+    try { sessionStorage.removeItem("iconnectsem_dir"); } catch (e) {}
   });
 })();

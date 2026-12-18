@@ -1,0 +1,74 @@
+{
+  "_how_to": "To publish a recording: upload it to YouTube as Unlisted (embedding allowed), paste the video link into 'youtube', set 'status' to 'published' and set 'date'. Paste the timestamp lines from the YouTube description into 'chapters' (one line per chapter, e.g. '05:00 Anatomy and biomechanics'). The newest published lecture appears on the home page.",
+  "lectures": [
+    {
+      "id": "session-01",
+      "series": "Year one: overuse injuries",
+      "code": "Session 01",
+      "title": "Shoulder Overuse Injuries — Part I",
+      "focus": "Rotator cuff pathology, impingement and tendinopathy.",
+      "speakers": "Professor Waqar A. Bhatti and multidisciplinary faculty",
+      "date": "2027-01-20",
+      "date_label": "Inaugural lecture · date to be confirmed",
+      "status": "published",
+      "youtube": "",
+      "image_note": "Photo: clinician examining an athlete's shoulder, 16:9",
+      "chapters": [
+        "00:00 Introduction and learning objectives",
+        "05:00 Anatomy and biomechanics",
+        "15:00 Clinical presentation and examination",
+        "25:00 Imaging findings and interpretation",
+        "35:00 Management, rehabilitation and return to play",
+        "45:00 Interactive clinical and imaging cases",
+        "55:00 Questions and key learning points"
+      ],
+      "case": "A 24-year-old university swimmer presents with anterolateral shoulder pain during the catch phase. Dynamic ultrasound shows subacromial bursal bunching on abduction with partial-thickness supraspinatus tendinopathy.",
+      "quiz": {"q": "What is a key advantage of ultrasound over static MRI when assessing suspected subacromial impingement?", "options": ["Real-time dynamic assessment during active elevation, with side-to-side comparison", "Better assessment of deep bone marrow oedema", "It removes the need for clinical examination"], "correct": 0, "why": "Ultrasound shows tendon gliding and impingement in real time and allows immediate comparison with the asymptomatic side."}
+    },
+    {
+      "id": "session-02", "series": "Year one: overuse injuries", "code": "Session 02",
+      "title": "Shoulder Overuse Injuries — Part II", "focus": "Instability, labral pathology and the overhead athlete.",
+      "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "youtube": "",
+      "image_note": "Photo: overhead athlete mid-throw or bowling action, 16:9",
+      "chapters": [],
+      "case": "A 20-year-old fast bowler reports deep posterior shoulder pain in late cocking. MRI shows posterosuperior labral fraying and greater tuberosity cystic change, consistent with internal impingement.",
+      "quiz": {"q": "In which position does posterosuperior internal impingement typically occur?", "options": ["Adduction and internal rotation", "Abduction and maximal external rotation (late cocking)", "Neutral extension"], "correct": 1, "why": "In abduction and maximal external rotation, the articular surface of the cuff contacts the posterosuperior glenoid labrum."}
+    },
+    {
+      "id": "session-03", "series": "Year one: overuse injuries", "code": "Session 03",
+      "title": "Elbow Overuse Injuries", "focus": "Tendinopathy, ligament injuries and nerve entrapment.",
+      "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "youtube": "",
+      "image_note": "Photo: tennis player's backhand, close on the elbow, 16:9",
+      "chapters": [],
+      "case": "A 28-year-old club tennis player has lateral elbow pain aggravated by backhand strokes. Ultrasound shows hypoechoic thickening and neovascularity of the common extensor origin.",
+      "quiz": {"q": "Which tendon origin is most commonly involved in lateral elbow tendinopathy?", "options": ["Extensor carpi radialis brevis (ECRB)", "Flexor carpi ulnaris", "Pronator teres"], "correct": 0, "why": "The deep origin of extensor carpi radialis brevis is the structure primarily affected."}
+    },
+    {
+      "id": "session-04", "series": "Year one: overuse injuries", "code": "Session 04",
+      "title": "Wrist and Hand Overuse Injuries", "focus": "TFCC, carpal instability and tendon pathology.",
+      "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "youtube": "",
+      "image_note": "Photo: hockey player's grip and wrist, 16:9",
+      "chapters": [],
+      "case": "A 25-year-old hockey player reports ulnar-sided wrist clicking. Dynamic ultrasound during supination and ulnar deviation shows extensor carpi ulnaris (ECU) subluxation.",
+      "quiz": {"q": "Why is clinical correlation essential when interpreting wrist MRI in athletes?", "options": ["MRI cannot show ligaments", "TFCC perforations and small ganglia are common incidental findings", "Ultrasound is never indicated at the wrist"], "correct": 1, "why": "Incidental TFCC changes and small ganglia are common in asymptomatic athletes, so imaging must be matched to localising clinical signs."}
+    },
+    {
+      "id": "session-05", "series": "Year one: overuse injuries", "code": "Session 05",
+      "title": "Knee Overuse Injuries", "focus": "Patellofemoral pathology, tendinopathy and bone stress.",
+      "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "youtube": "",
+      "image_note": "Photo: distance runner on a track, low angle, 16:9",
+      "chapters": [],
+      "case": "A 21-year-old distance runner develops progressive medial proximal tibial pain with focal bony tenderness. MRI shows a high-grade posteromedial tibial bone stress injury.",
+      "quiz": {"q": "Which imaging modality is the reference standard for early bone stress injury?", "options": ["Plain radiograph", "MRI with fluid-sensitive sequences", "Diagnostic ultrasound"], "correct": 1, "why": "MRI shows periosteal and marrow oedema weeks before radiographs show cortical change."}
+    },
+    {
+      "id": "session-06", "series": "Year one: overuse injuries", "code": "Session 06",
+      "title": "Thigh and Groin Overuse Injuries", "focus": "Muscle injuries, adductor pathology and athletic groin pain.",
+      "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "youtube": "",
+      "image_note": "Photo: footballer striking a ball, 16:9",
+      "chapters": [],
+      "case": "A 23-year-old footballer has medial groin pain on kicking. There is adductor tenderness and pain on resisted adduction; MRI confirms an adductor injury.",
+      "quiz": {"q": "Under the Doha agreement, how is adductor-related groin pain defined clinically?", "options": ["Adductor tenderness and pain on resisted adduction testing", "Pain only on passive hip flexion and internal rotation", "Isolated tenderness over the pubic symphysis"], "correct": 0, "why": "Adductor-related groin pain requires both adductor tenderness and pain on resisted adduction."}
+    }
+  ]
+}

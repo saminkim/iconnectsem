@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-vt="morph">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Vault | iConnectSEM</title>
+  <meta name="description" content="Your saved lectures and progress." />
+  <link rel="canonical" href="https://iconnectsem.com/vault/" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="iConnectSEM" />
+  <meta property="og:title" content="My Vault | iConnectSEM" />
+  <meta property="og:description" content="Your saved lectures and progress." />
+  <meta property="og:url" content="https://iconnectsem.com/vault/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>(function(d){d.classList.replace("no-js","js");try{var v=localStorage.getItem("iconnectsem_vt");if(v)d.dataset.vt=v;var r=sessionStorage.getItem("iconnectsem_dir");if(r)d.dataset.dir=r;}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="wrap h-[72px] md:h-20 flex items-center justify-between gap-6">
+    <a href="/" aria-label="iConnectSEM home" class="shrink-0"><span class="brand"><span class="brand-word"><span>i</span><span class="c">C</span><span>onnect</span><b>SEM</b></span><span class="brand-tag" aria-hidden="true"><span>Connect</span><span>·</span><span>Learn</span><span>·</span><span>Inspire</span></span></span></a>
+    <nav class="hidden md:flex items-center gap-10" aria-label="Main"><a href="/lectures/" class="nav-link">Lectures</a><a href="/conference/" class="nav-link">Conference</a><a href="/network/" class="nav-link">Network</a></nav>
+    <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <a href="/vault/" class="btn btn-sm px-3 sm:px-4 border border-ink/15 hover:bg-ink/5 bg-ink text-white border-ink" aria-label="My Vault">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg><span class="hidden sm:inline">My Vault</span><span data-vault-count class="min-w-[18px] h-[18px] px-1 rounded-full bg-ink/10 text-[10px] font-bold flex items-center justify-center">0</span>
+      </a>
+      <button type="button" data-action="join" data-tab="student" class="btn btn-sm px-3.5 sm:px-4 bg-ink text-white hover:bg-black">Join free</button>
+      <button type="button" data-action="menu" class="md:hidden icon-btn w-9 h-9" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" class="hidden md:hidden wrap pb-6" aria-label="Mobile"><a href="/lectures/" class="block py-4 border-b border-ink/10 font-display text-2xl text-mute">Lectures</a><a href="/conference/" class="block py-4 border-b border-ink/10 font-display text-2xl text-mute">Conference</a><a href="/network/" class="block py-4 border-b border-ink/10 font-display text-2xl text-mute">Network</a><a href="/vault/" class="block py-4 border-b border-ink/10 font-display text-2xl text-mute">My Vault</a></nav>
+</header>
+<main>
+
+<section class="pt-36 sm:pt-44 pb-12 sm:pb-16">
+  <div class="wrap">
+    <div class="kicker" data-reveal>My Vault</div>
+    <h1 class="vt-title display mt-5 text-[2.8rem] sm:text-7xl lg:text-[5.6rem] max-w-5xl" data-reveal style="--d:60ms">Your lectures, in one place.</h1>
+    <p class="lead mt-6 max-w-2xl" data-reveal style="--d:120ms">Pick up where you left off, keep the sessions you want to revisit and see your progress through the curriculum. Your Vault is saved on this device until member accounts launch.</p>
+    
+  </div>
+</section>
+<section class="pb-8">
+  <div class="wrap grid grid-cols-2 lg:grid-cols-4 border-y border-ink/10" data-reveal>
+    <div class="py-7 pr-6"><div class="kicker">Completed</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="done">0</div><div class="text-xs text-mute mt-1">of 6 sessions</div></div>
+    <div class="py-7 px-6 border-l border-ink/10"><div class="kicker">In progress</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="progress">0</div></div>
+    <div class="py-7 px-6 lg:border-l border-ink/10 border-t lg:border-t-0"><div class="kicker">Saved</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="saved">0</div></div>
+    <div class="py-7 px-6 border-l border-ink/10 border-t lg:border-t-0"><div class="kicker">Cases answered</div><div class="mt-2 font-display text-4xl font-semibold" data-stat="cases">0</div></div>
+  </div>
+</section>
+<div class="wrap">
+  <section class="py-14 border-t border-ink/10" data-vsec="progress">
+      <div class="flex items-baseline justify-between gap-4 mb-8"><h2 class="h3">Continue watching</h2><span class="text-sm text-mute" data-vcount="progress"></span></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12" data-vgrid="progress"></div>
+      <p class="hidden text-mute" data-vempty="progress">Nothing in progress. Start any lecture and it will appear here.</p>
+    </section>
+  <section class="py-14 border-t border-ink/10" data-vsec="saved">
+      <div class="flex items-baseline justify-between gap-4 mb-8"><h2 class="h3">Saved</h2><span class="text-sm text-mute" data-vcount="saved"></span></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12" data-vgrid="saved"></div>
+      <p class="hidden text-mute" data-vempty="saved">Use the bookmark on any lecture to save it here.</p>
+    </section>
+  <section class="py-14 border-t border-ink/10" data-vsec="done">
+      <div class="flex items-baseline justify-between gap-4 mb-8"><h2 class="h3">Completed</h2><span class="text-sm text-mute" data-vcount="done"></span></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12" data-vgrid="done"></div>
+      <p class="hidden text-mute" data-vempty="done">Lectures you finish, or mark complete, appear here.</p>
+    </section>
+  <section class="py-14 border-t border-ink/10">
+    <h2 class="h3">Coming with member accounts</h2>
+    <div class="mt-8 grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-white border border-ink/10"><span class="tbc">Planned</span><h3 class="mt-4 font-display font-semibold text-lg">Sync across devices</h3><p class="mt-2 text-sm text-mute">Sign in once and your Vault follows you from phone to laptop.</p></div>
+      <div class="p-6 rounded-2xl bg-white border border-ink/10"><span class="tbc">Planned</span><h3 class="mt-4 font-display font-semibold text-lg">Certificates</h3><p class="mt-2 text-sm text-mute">Download a certificate of participation for each completed lecture.</p></div>
+      <div class="p-6 rounded-2xl bg-white border border-ink/10"><span class="tbc">Planned</span><h3 class="mt-4 font-display font-semibold text-lg">Learning record</h3><p class="mt-2 text-sm text-mute">A printable record of sessions and cases for your portfolio.</p></div>
+    </div>
+  </section>
+</div>
+<div class="h-16"></div>
+
+</main>
+<footer class="bg-white border-t border-ink/10">
+  <div class="wrap py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5 space-y-5">
+        <a href="/" aria-label="iConnectSEM home"><span class="brand"><span class="brand-word"><span>i</span><span class="c">C</span><span>onnect</span><b>SEM</b></span><span class="brand-tag" aria-hidden="true"><span>Connect</span><span>·</span><span>Learn</span><span>·</span><span>Inspire</span></span></span></a>
+        <p class="text-sm text-mute leading-relaxed max-w-xs">Inter-university sport and exercise medicine education for medical and physiotherapy students.</p>
+      </div>
+      <div class="md:col-span-3">
+        <div class="kicker">Programme</div>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a class="hover:text-accent" href="/lectures/">Lectures</a></li>
+          <li><a class="hover:text-accent" href="/conference/">Conference</a></li>
+          <li><a class="hover:text-accent" href="/network/">Network</a></li>
+          <li><a class="hover:text-accent" href="/vault/">My Vault</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-4">
+        <div class="kicker">Get involved</div>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><button type="button" data-action="join" data-tab="student" class="hover:text-accent">Join as a student</button></li>
+          <li><button type="button" data-action="join" data-tab="university" class="hover:text-accent">Represent your university</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-16 pt-6 border-t border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-dim">
+      <p class="max-w-2xl leading-relaxed">iConnectSEM is a proposed programme. Faculty, partners, dates and prices shown are placeholders subject to confirmation. Clinical images used in teaching are anonymised.</p>
+      <p class="shrink-0">© 2026 iConnectSEM</p>
+    </div>
+  </div>
+</footer>
+
+<div id="theatre" class="theatre on-dark" role="dialog" aria-modal="true" aria-labelledby="t-title" aria-hidden="true">
+  <div class="h-16 shrink-0 px-4 sm:px-6 flex items-center justify-between gap-4 border-b border-white/10">
+    <button type="button" data-action="close-theatre" class="t-btn" aria-label="Close lecture">← <span class="hidden sm:inline">Back</span></button>
+    <div class="min-w-0 text-center"><div id="t-code" class="text-[11px] tracking-[0.18em] uppercase text-white/50"></div><div id="t-title-bar" class="font-display font-semibold truncate"></div></div>
+    <div class="flex items-center gap-2">
+      <button type="button" data-action="t-save" id="t-save" class="t-btn" aria-pressed="false"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linejoin="round" d="M6 4h12v17l-6-4-6 4V4z"/></svg><span class="hidden sm:inline">Save</span></button>
+      <button type="button" data-action="t-complete" id="t-complete" class="t-btn hidden sm:inline-flex">Mark complete</button>
+    </div>
+  </div>
+  <div class="t-body flex-1 min-h-0 grid lg:grid-cols-[minmax(0,1fr)_380px] overflow-y-auto lg:overflow-hidden">
+    <div class="p-3 sm:p-6 lg:p-8 flex flex-col items-center justify-start lg:justify-center min-h-0">
+      <div id="t-stage" class="relative w-full rounded-xl overflow-hidden bg-black" style="aspect-ratio:16/9;max-width:calc((100vh - 13rem) * 16 / 9)">
+        <div id="yt-host" class="absolute inset-0"></div>
+        <div id="t-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-[repeating-linear-gradient(135deg,rgba(255,255,255,.04)_0_1px,transparent_1px_14px)]">
+          <div class="text-[10px] font-bold tracking-[0.18em] uppercase text-white/40">Video placeholder</div>
+          <div id="t-ph-msg" class="mt-3 max-w-md text-white/70 text-sm leading-relaxed"></div>
+        </div>
+      </div>
+      <div class="w-full mt-5 flex flex-wrap items-end justify-between gap-4" style="max-width:calc((100vh - 13rem) * 16 / 9)">
+        <div class="min-w-0">
+          <h2 id="t-title" class="font-display font-semibold text-xl sm:text-3xl tracking-tight"></h2>
+          <p id="t-meta" class="mt-1 text-sm text-white/55"></p>
+        </div>
+        <div class="w-48 shrink-0"><div class="flex justify-between text-[11px] text-white/50 mb-1.5"><span>Progress</span><span id="t-pct">0%</span></div><div class="h-1 rounded-full bg-white/10 overflow-hidden"><div id="t-bar" class="h-full bg-[#6EA8FF] transition-all duration-700" style="width:0%"></div></div></div>
+      </div>
+    </div>
+    <aside class="border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col min-h-0">
+      <div class="p-4 flex gap-1 border-b border-white/10" role="tablist">
+        <button type="button" class="t-tab" data-action="t-tab" data-tab="chapters">Chapters</button>
+        <button type="button" class="t-tab" data-action="t-tab" data-tab="case">Case</button>
+        <button type="button" class="t-tab" data-action="t-tab" data-tab="about">About</button>
+      </div>
+      <div id="t-panel" class="p-3 sm:p-4 overflow-y-auto flex-1"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="reg-modal" class="layer" role="dialog" aria-modal="true" aria-labelledby="reg-title" data-backdrop>
+  <div class="layer-panel max-w-lg max-h-[92vh] overflow-y-auto">
+    <div class="px-7 pt-7 pb-5 flex items-start justify-between gap-4">
+      <div>
+        <h2 id="reg-title" class="font-display font-semibold text-2xl tracking-tight">Join iConnectSEM</h2>
+        <p class="text-sm text-mute mt-1">Free for medical and physiotherapy students.</p>
+      </div>
+      <button type="button" data-action="close-reg" class="icon-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="px-7"><div class="seg w-full grid grid-cols-2">
+      <button type="button" data-action="regtab" data-regtab="student">Join as a student</button>
+      <button type="button" data-action="regtab" data-regtab="university">Represent a university</button>
+    </div></div>
+    <div class="p-7">
+      <form id="reg-student" data-reg-form class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field"><span>Full name</span><input required type="text" autocomplete="name" /></label>
+          <label class="field"><span>Email</span><input required type="email" autocomplete="email" placeholder="name@university.ac.uk" /></label>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <label class="field"><span>University or organisation</span><input required type="text" /></label>
+          <label class="field"><span>I am a</span>
+            <select><option>Medical student</option><option>Physiotherapy student</option><option>Sport science or rehabilitation student</option><option>Doctor in training</option><option>Physiotherapist or allied health professional</option><option>Specialist clinician</option></select>
+          </label>
+        </div>
+        <button type="submit" class="btn-dark w-full">Register interest</button>
+      </form>
+      <div id="reg-university" class="hidden space-y-5">
+        <p class="text-sm text-mute leading-relaxed">Each participating university appoints medical and physiotherapy student representatives, who promote events locally, work with sports medicine societies and help shape the programme.</p>
+        <div class="p-5 rounded-xl bg-paper border border-ink/10">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="kicker">Message for your society</span>
+            <button type="button" data-action="copy-pitch" class="btn btn-sm border border-ink/15 hover:bg-ink/5 py-1.5">Copy</button>
+          </div>
+          <p id="pitch-text" class="text-sm text-mute leading-relaxed">I would like our society to join iConnectSEM, an inter-university sports medicine education programme for medical and physiotherapy students. It offers a free online specialist lecture every two months, led by Professor Waqar A. Bhatti, and an annual conference. I would act as our university representative and promote the programme locally. Would the committee support our participation?</p>
+        </div>
+        <form data-reg-form class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="field"><span>Your name</span><input required type="text" autocomplete="name" /></label>
+            <label class="field"><span>University or society</span><input required type="text" /></label>
+          </div>
+          <label class="field"><span>Email</span><input required type="email" autocomplete="email" /></label>
+          <button type="submit" class="btn-dark w-full">Express interest</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite"></div>
+
+<div id="vt-switcher" class="fixed bottom-3 left-3 z-[45] bg-white/90 backdrop-blur border border-ink/10 rounded-2xl shadow-xl p-2.5 sm:p-3 text-xs">
+  <div class="flex items-center justify-between gap-3 mb-2"><span class="font-semibold">Page transition <span class="text-dim font-normal">· preview only</span></span><button type="button" data-action="vt-hide" class="text-dim hover:text-ink px-1" aria-label="Hide transition picker">✕</button></div>
+  <div class="flex gap-1.5 [&>button]:px-2.5 sm:[&>button]:px-3.5">
+    <button type="button" class="chip" data-action="vt" data-vt="fade">Fade</button>
+    <button type="button" class="chip" data-action="vt" data-vt="slide">Slide</button>
+    <button type="button" class="chip" data-action="vt" data-vt="curtain">Curtain</button>
+    <button type="button" class="chip" data-action="vt" data-vt="morph">Morph</button>
+  </div>
+</div>
+
+<script id="site-data" type="application/json">{"lectures": [{"id": "session-01", "series": "Year one: overuse injuries", "code": "Session 01", "title": "Shoulder Overuse Injuries — Part I", "focus": "Rotator cuff pathology, impingement and tendinopathy.", "speakers": "Professor Waqar A. Bhatti and multidisciplinary faculty", "date": "2027-01-20", "date_label": "Inaugural lecture · date to be confirmed", "status": "published", "image_note": "Photo: clinician examining an athlete's shoulder, 16:9", "chapters": [{"t": 0, "label": "Introduction and learning objectives", "stamp": "00:00"}, {"t": 300, "label": "Anatomy and biomechanics", "stamp": "05:00"}, {"t": 900, "label": "Clinical presentation and examination", "stamp": "15:00"}, {"t": 1500, "label": "Imaging findings and interpretation", "stamp": "25:00"}, {"t": 2100, "label": "Management, rehabilitation and return to play", "stamp": "35:00"}, {"t": 2700, "label": "Interactive clinical and imaging cases", "stamp": "45:00"}, {"t": 3300, "label": "Questions and key learning points", "stamp": "55:00"}], "case": "A 24-year-old university swimmer presents with anterolateral shoulder pain during the catch phase. Dynamic ultrasound shows subacromial bursal bunching on abduction with partial-thickness supraspinatus tendinopathy.", "quiz": {"q": "What is a key advantage of ultrasound over static MRI when assessing suspected subacromial impingement?", "options": ["Real-time dynamic assessment during active elevation, with side-to-side comparison", "Better assessment of deep bone marrow oedema", "It removes the need for clinical examination"], "correct": 0, "why": "Ultrasound shows tendon gliding and impingement in real time and allows immediate comparison with the asymptomatic side."}, "yt": "", "planned": false}, {"id": "session-02", "series": "Year one: overuse injuries", "code": "Session 02", "title": "Shoulder Overuse Injuries — Part II", "focus": "Instability, labral pathology and the overhead athlete.", "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "image_note": "Photo: overhead athlete mid-throw or bowling action, 16:9", "chapters": [{"t": 0, "label": "Introduction and learning objectives", "stamp": "00:00"}, {"t": 300, "label": "Anatomy and biomechanics", "stamp": "05:00"}, {"t": 900, "label": "Clinical presentation and examination", "stamp": "15:00"}, {"t": 1500, "label": "Imaging findings and interpretation", "stamp": "25:00"}, {"t": 2100, "label": "Management, rehabilitation and return to play", "stamp": "35:00"}, {"t": 2700, "label": "Interactive clinical and imaging cases", "stamp": "45:00"}, {"t": 3300, "label": "Questions and key learning points", "stamp": "55:00"}], "case": "A 20-year-old fast bowler reports deep posterior shoulder pain in late cocking. MRI shows posterosuperior labral fraying and greater tuberosity cystic change, consistent with internal impingement.", "quiz": {"q": "In which position does posterosuperior internal impingement typically occur?", "options": ["Adduction and internal rotation", "Abduction and maximal external rotation (late cocking)", "Neutral extension"], "correct": 1, "why": "In abduction and maximal external rotation, the articular surface of the cuff contacts the posterosuperior glenoid labrum."}, "yt": "", "planned": true}, {"id": "session-03", "series": "Year one: overuse injuries", "code": "Session 03", "title": "Elbow Overuse Injuries", "focus": "Tendinopathy, ligament injuries and nerve entrapment.", "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "image_note": "Photo: tennis player's backhand, close on the elbow, 16:9", "chapters": [{"t": 0, "label": "Introduction and learning objectives", "stamp": "00:00"}, {"t": 300, "label": "Anatomy and biomechanics", "stamp": "05:00"}, {"t": 900, "label": "Clinical presentation and examination", "stamp": "15:00"}, {"t": 1500, "label": "Imaging findings and interpretation", "stamp": "25:00"}, {"t": 2100, "label": "Management, rehabilitation and return to play", "stamp": "35:00"}, {"t": 2700, "label": "Interactive clinical and imaging cases", "stamp": "45:00"}, {"t": 3300, "label": "Questions and key learning points", "stamp": "55:00"}], "case": "A 28-year-old club tennis player has lateral elbow pain aggravated by backhand strokes. Ultrasound shows hypoechoic thickening and neovascularity of the common extensor origin.", "quiz": {"q": "Which tendon origin is most commonly involved in lateral elbow tendinopathy?", "options": ["Extensor carpi radialis brevis (ECRB)", "Flexor carpi ulnaris", "Pronator teres"], "correct": 0, "why": "The deep origin of extensor carpi radialis brevis is the structure primarily affected."}, "yt": "", "planned": true}, {"id": "session-04", "series": "Year one: overuse injuries", "code": "Session 04", "title": "Wrist and Hand Overuse Injuries", "focus": "TFCC, carpal instability and tendon pathology.", "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "image_note": "Photo: hockey player's grip and wrist, 16:9", "chapters": [{"t": 0, "label": "Introduction and learning objectives", "stamp": "00:00"}, {"t": 300, "label": "Anatomy and biomechanics", "stamp": "05:00"}, {"t": 900, "label": "Clinical presentation and examination", "stamp": "15:00"}, {"t": 1500, "label": "Imaging findings and interpretation", "stamp": "25:00"}, {"t": 2100, "label": "Management, rehabilitation and return to play", "stamp": "35:00"}, {"t": 2700, "label": "Interactive clinical and imaging cases", "stamp": "45:00"}, {"t": 3300, "label": "Questions and key learning points", "stamp": "55:00"}], "case": "A 25-year-old hockey player reports ulnar-sided wrist clicking. Dynamic ultrasound during supination and ulnar deviation shows extensor carpi ulnaris (ECU) subluxation.", "quiz": {"q": "Why is clinical correlation essential when interpreting wrist MRI in athletes?", "options": ["MRI cannot show ligaments", "TFCC perforations and small ganglia are common incidental findings", "Ultrasound is never indicated at the wrist"], "correct": 1, "why": "Incidental TFCC changes and small ganglia are common in asymptomatic athletes, so imaging must be matched to localising clinical signs."}, "yt": "", "planned": true}, {"id": "session-05", "series": "Year one: overuse injuries", "code": "Session 05", "title": "Knee Overuse Injuries", "focus": "Patellofemoral pathology, tendinopathy and bone stress.", "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "image_note": "Photo: distance runner on a track, low angle, 16:9", "chapters": [{"t": 0, "label": "Introduction and learning objectives", "stamp": "00:00"}, {"t": 300, "label": "Anatomy and biomechanics", "stamp": "05:00"}, {"t": 900, "label": "Clinical presentation and examination", "stamp": "15:00"}, {"t": 1500, "label": "Imaging findings and interpretation", "stamp": "25:00"}, {"t": 2100, "label": "Management, rehabilitation and return to play", "stamp": "35:00"}, {"t": 2700, "label": "Interactive clinical and imaging cases", "stamp": "45:00"}, {"t": 3300, "label": "Questions and key learning points", "stamp": "55:00"}], "case": "A 21-year-old distance runner develops progressive medial proximal tibial pain with focal bony tenderness. MRI shows a high-grade posteromedial tibial bone stress injury.", "quiz": {"q": "Which imaging modality is the reference standard for early bone stress injury?", "options": ["Plain radiograph", "MRI with fluid-sensitive sequences", "Diagnostic ultrasound"], "correct": 1, "why": "MRI shows periosteal and marrow oedema weeks before radiographs show cortical change."}, "yt": "", "planned": true}, {"id": "session-06", "series": "Year one: overuse injuries", "code": "Session 06", "title": "Thigh and Groin Overuse Injuries", "focus": "Muscle injuries, adductor pathology and athletic groin pain.", "speakers": "Faculty to be confirmed", "date": "", "date_label": "Date to be confirmed", "status": "upcoming", "image_note": "Photo: footballer striking a ball, 16:9", "chapters": [{"t": 0, "label": "Introduction and learning objectives", "stamp": "00:00"}, {"t": 300, "label": "Anatomy and biomechanics", "stamp": "05:00"}, {"t": 900, "label": "Clinical presentation and examination", "stamp": "15:00"}, {"t": 1500, "label": "Imaging findings and interpretation", "stamp": "25:00"}, {"t": 2100, "label": "Management, rehabilitation and return to play", "stamp": "35:00"}, {"t": 2700, "label": "Interactive clinical and imaging cases", "stamp": "45:00"}, {"t": 3300, "label": "Questions and key learning points", "stamp": "55:00"}], "case": "A 23-year-old footballer has medial groin pain on kicking. There is adductor tenderness and pain on resisted adduction; MRI confirms an adductor injury.", "quiz": {"q": "Under the Doha agreement, how is adductor-related groin pain defined clinically?", "options": ["Adductor tenderness and pain on resisted adduction testing", "Pain only on passive hip flexion and internal rotation", "Isolated tenderness over the pubic symphysis"], "correct": 0, "why": "Adductor-related groin pain requires both adductor tenderness and pain on resisted adduction."}, "yt": "", "planned": true}]}</script>
+<script src="/app.js" defer></script>
+</body>
+</html>

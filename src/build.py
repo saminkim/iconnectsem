@@ -158,7 +158,7 @@ FOOTER = f'''
     </div>
     <div class="mt-16 pt-6 border-t border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-dim">
       <p class="max-w-2xl leading-relaxed">iConnectSEM is a proposed programme. Faculty, partners and dates shown are placeholders subject to confirmation. Clinical images used in teaching are anonymised.</p>
-      <p class="shrink-0">© 2026 iConnectSEM</p>
+      <p class="shrink-0 flex gap-5"><a class="hover:text-ink" href="/privacy/">Privacy</a><span>© 2026 iConnectSEM</span></p>
     </div>
   </div>
 </footer>
@@ -229,7 +229,7 @@ REG = '''
             <select name="role"><option>Medical student</option><option>Physiotherapy student</option><option>Sport science or rehabilitation student</option><option>Doctor in training</option><option>Physiotherapist or allied health professional</option><option>Specialist clinician</option></select>
           </label>
         </div>
-        <label class="flex items-start gap-3 text-xs text-mute leading-relaxed"><input required name="consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#0E0E10]" /><span>I agree to iConnectSEM storing these details to contact me about the programme. You can ask us to delete them at any time.</span></label>
+        <label class="flex items-start gap-3 text-xs text-mute leading-relaxed"><input required name="consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#0E0E10]" /><span>I agree to iConnectSEM storing these details to contact me about the programme. You can ask us to delete them at any time. Read our <a href="/privacy/" target="_blank" class="underline hover:text-accent">privacy notice</a>.</span></label>
         <input name="website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <button type="submit" class="btn-dark w-full">Register interest</button>
       </form>
@@ -248,7 +248,7 @@ REG = '''
             <label class="field"><span>University or society</span><input required name="org" maxlength="200" type="text" /></label>
           </div>
           <label class="field"><span>Email</span><input required name="email" maxlength="200" type="email" autocomplete="email" /></label>
-        <label class="flex items-start gap-3 text-xs text-mute leading-relaxed"><input required name="consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#0E0E10]" /><span>I agree to iConnectSEM storing these details to contact me about the programme. You can ask us to delete them at any time.</span></label>
+        <label class="flex items-start gap-3 text-xs text-mute leading-relaxed"><input required name="consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#0E0E10]" /><span>I agree to iConnectSEM storing these details to contact me about the programme. You can ask us to delete them at any time. Read our <a href="/privacy/" target="_blank" class="underline hover:text-accent">privacy notice</a>.</span></label>
         <input name="website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <button type="submit" class="btn-dark w-full">Express interest</button>
         </form>
@@ -856,6 +856,89 @@ WEB_DATA = '<script id="web-data" type="application/json">' + json.dumps({
                "group": next((d for d, roles in WEB if n == d or n in roles), "")} for n in nodes],
     "edges": [[nid[a], nid[b], 1 if (a, b) in CROSS else 0] for a, b in edges]}) + "</script>"
 
+PRIVACY_EMAIL = "privacy@iconnectsem.com"
+CONTROLLER = "Samuel Kim"
+PRIVACY_UPDATED = "18 December 2026"
+
+def psec(title, body):
+    return (f'<section class="py-9 border-t border-ink/10 grid md:grid-cols-12 gap-4 md:gap-10">'
+            f'<h2 class="md:col-span-4 font-display font-semibold text-xl tracking-tight">{title}</h2>'
+            f'<div class="md:col-span-8 max-w-2xl space-y-4 text-[15px] leading-relaxed text-ink/85">{body}</div></section>')
+
+def plist(items):
+    return '<ul class="space-y-2 list-disc pl-5 marker:text-dim">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+MAIL = f'<a class="text-accent hover:underline" href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>'
+ICO = '<a class="text-accent hover:underline" href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk/make-a-complaint</a>'
+
+PRIVACY_SECTIONS = [
+    ("Who we are",
+     f"<p>iConnectSEM is an inter-university sport and exercise medicine education programme. "
+     f"The data controller responsible for your personal information is {CONTROLLER}, on behalf of iConnectSEM.</p>"
+     f"<p>For any question about this notice or your information, email {MAIL}.</p>"),
+    ("What we collect",
+     plist([
+         "<strong>When you register interest</strong> as a student, healthcare professional or university representative: "
+         "your name, email address, university or organisation, role, the date you registered and a record that you gave consent.",
+         "<strong>Security records:</strong> to stop automated abuse of our forms we keep a one-way scrambled (hashed) version "
+         "of your IP address for up to 24 hours. It is then deleted automatically.",
+         "<strong>On your own device:</strong> the lectures you save, your viewing progress and your display preferences are "
+         "stored in your browser's local storage. This stays on your device and we cannot see it. You can clear it at any time "
+         "in your browser settings.",
+     ]) + "<p>We do not use advertising or analytics cookies, and we do not track you across other websites.</p>"),
+    ("How we use it",
+     plist([
+         "To email you about iConnectSEM lectures, the annual conference and the national network.",
+         "If you register as a university representative, to contact you about representing your university.",
+         "To keep our website secure and prevent spam.",
+     ]) + "<p>We will never sell your information or pass it to anyone else for their marketing.</p>"),
+    ("Our legal basis",
+     "<p>We rely on your <strong>consent</strong>, which you give by ticking the box when you register (UK GDPR Article 6(1)(a)). "
+     f"You can withdraw your consent at any time by emailing {MAIL}, and we will then delete your details. "
+     "Withdrawing consent does not affect anything we did before you withdrew it.</p>"
+     "<p>For the short-lived security records we rely on our <strong>legitimate interest</strong> in keeping the website safe from abuse.</p>"),
+    ("Who we share it with",
+     plist([
+         "<strong>Cloudflare</strong> hosts this website and the database that stores registrations, and forwards emails sent to our privacy address.",
+         "<strong>Google</strong> provides the email account we use to read and reply to your messages.",
+         "<strong>YouTube (Google)</strong> streams our lecture videos. We use YouTube's privacy-enhanced mode, so YouTube does not "
+         "store information on your device until you press play. Once you play a video, YouTube's own privacy policy applies.",
+     ]) + "<p>These providers act on our instructions and may not use your information for their own purposes. "
+          "We will update this notice before we start using any new service, such as a mailing-list provider.</p>"),
+    ("International transfers",
+     "<p>Our providers may process your information outside the UK, including in the United States. Where they do, the transfer "
+     "is protected by safeguards recognised under UK data protection law, such as the UK–US data bridge or the UK International "
+     "Data Transfer Addendum.</p>"),
+    ("How long we keep it",
+     "<p>We keep your registration until you withdraw your consent or ask us to delete it. We review the list at least once a year "
+     "and remove details we no longer need. If the programme closes, we will delete all registrations.</p>"),
+    ("Your rights",
+     "<p>Under UK data protection law you have the right to:</p>" + plist([
+         "ask for a copy of the information we hold about you;",
+         "ask us to correct information that is wrong or incomplete;",
+         "ask us to delete your information;",
+         "ask us to restrict or stop using your information;",
+         "receive your information in a portable format;",
+         "withdraw your consent at any time.",
+     ]) + f"<p>To use any of these rights, email {MAIL}. We will reply within one month, free of charge.</p>"),
+    ("Keeping it safe",
+     "<p>Your information is sent over encrypted connections and stored in a database that only the programme administrator "
+     "can access, through a password-protected admin area.</p>"),
+    ("Complaints",
+     f"<p>If you are unhappy with how we have handled your information, please contact us first at {MAIL}. "
+     "You also have the right to complain to the Information Commissioner's Office (ICO), the UK's data protection regulator: "
+     f"{ICO}, or call 0303 123 1113.</p>"),
+    ("Changes to this notice",
+     "<p>We will update this page if the way we use your information changes. The date at the top shows when it was last revised.</p>"),
+]
+
+PRIVACY = (page_top("Privacy", "Privacy notice.",
+                    f"How iConnectSEM collects, uses and protects your personal information. Last updated {PRIVACY_UPDATED}.")
+           + '<section class="pb-24"><div class="wrap">'
+           + "".join(psec(t, b) for t, b in PRIVACY_SECTIONS)
+           + "</div></section>")
+
+
 NOT_FOUND = '''
 <section class="min-h-[80vh] flex items-center">
   <div class="wrap text-center">
@@ -877,6 +960,8 @@ PAGES = [
      "A face-to-face conference for healthcare professionals and students interested in sport and exercise medicine. Details to be confirmed.", CONFERENCE, ""),
     ("network/index.html", "/network/", "Network", "Network | iConnectSEM",
      "Map of UK universities with medicine, physiotherapy, sport science and rehabilitation courses, and the iConnectSEM specialist network.", NETWORK, MAP_DATA + WEB_DATA),
+    ("privacy/index.html", "/privacy/", "", "Privacy notice | iConnectSEM",
+     "How iConnectSEM collects, uses and protects your personal information.", PRIVACY, ""),
     ("404.html", "/404", "", "Page not found | iConnectSEM", "Page not found.", NOT_FOUND, ""),
 ]
 

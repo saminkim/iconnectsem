@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | iConnectSEM</title><meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-paper">
+<header class="border-b border-ink/10 bg-white"><div class="wrap h-16 flex items-center justify-between gap-4">
+  <div class="flex items-center gap-4"><a href="/" aria-label="iConnectSEM home"><span class="brand"><span class="brand-word"><span>i</span><span class="c">C</span><span>onnect</span><b>SEM</b></span><span class="brand-tag" aria-hidden="true"><span>Connect</span><span>·</span><span>Learn</span><span>·</span><span>Inspire</span></span></span></a><span class="badge bg-ink text-white">Admin</span></div>
+  <button id="sign-out" type="button" class="hidden btn btn-sm border border-ink/15 hover:bg-ink/5">Sign out</button>
+</div></header>
+<main class="wrap py-10">
+  <section id="login" class="hidden max-w-sm mx-auto mt-16">
+    <h1 class="font-display font-semibold text-3xl tracking-tight">Admin sign in</h1>
+    <p class="mt-2 text-sm text-mute">Enter the admin password set in Cloudflare.</p>
+    <form id="login-form" class="mt-8 space-y-4">
+      <label class="field"><span>Password</span><input id="pw" type="password" autocomplete="current-password" required /></label>
+      <button class="btn-dark w-full" type="submit">Sign in</button>
+      <p id="login-msg" class="text-sm text-red-700 min-h-[1.25rem]"></p>
+    </form>
+  </section>
+  <section id="dash" class="hidden">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h1 class="font-display font-semibold text-4xl tracking-tight">Dashboard</h1>
+      <div class="seg"><button type="button" data-tab="regs" class="is-on">Registrations</button><button type="button" data-tab="lectures">Lectures</button></div>
+    </div>
+    <div id="tab-regs" class="mt-10">
+      <div class="grid grid-cols-3 max-w-xl border-y border-ink/10">
+        <div class="py-5 pr-5"><div class="kicker">Total</div><div id="n-all" class="mt-1 font-display text-3xl font-semibold">0</div></div>
+        <div class="py-5 px-5 border-l border-ink/10"><div class="kicker">Students</div><div id="n-student" class="mt-1 font-display text-3xl font-semibold">0</div></div>
+        <div class="py-5 px-5 border-l border-ink/10"><div class="kicker">Universities</div><div id="n-university" class="mt-1 font-display text-3xl font-semibold">0</div></div>
+      </div>
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2"><button class="chip is-on" data-f="all">All</button><button class="chip" data-f="student">Students</button><button class="chip" data-f="university">Universities</button>
+          <input id="q" type="search" placeholder="Search name, email or university" class="ml-1 w-64 px-4 py-1.5 rounded-full bg-white border border-ink/15 text-sm focus:outline-none focus:border-accent" /></div>
+        <div class="flex gap-2"><button id="copy-emails" type="button" class="btn btn-sm border border-ink/15 bg-white hover:bg-ink/5">Copy emails</button><a href="/api/admin/registrations?format=csv" class="btn btn-sm bg-ink text-white">Download CSV</a></div>
+      </div>
+      <div class="mt-6 overflow-x-auto rounded-2xl bg-white border border-ink/10">
+        <table class="w-full text-sm text-left"><thead class="text-xs text-mute border-b border-ink/10"><tr>
+          <th class="px-4 py-3 font-medium">Date</th><th class="px-4 py-3 font-medium">Name</th><th class="px-4 py-3 font-medium">Email</th><th class="px-4 py-3 font-medium">University or organisation</th><th class="px-4 py-3 font-medium">Role</th><th class="px-4 py-3"></th></tr></thead>
+          <tbody id="rows"></tbody></table>
+        <p id="no-rows" class="hidden p-10 text-center text-mute">No registrations yet.</p>
+      </div>
+    </div>
+    <div id="tab-lectures" class="hidden mt-10">
+      <div class="p-5 rounded-2xl bg-accentSoft text-sm leading-relaxed max-w-3xl">Upload each recording to YouTube as <strong>Unlisted</strong> (not Private: private videos cannot play on other websites) with embedding allowed. Paste its link below, paste the chapter timestamps from the YouTube description, set the status to Published and save. Changes appear on the site within a minute. The newest published lecture is featured on the home page.</div>
+      <div id="lecture-list" class="mt-8 space-y-6"></div>
+    </div>
+  </section>
+</main>
+<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite"></div>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

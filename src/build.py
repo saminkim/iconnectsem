@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 DIST = os.path.join(ROOT, "site")
 SITE = "https://iconnectsem.com"
-PREVIEW_SWITCHER = True   # shows the page-transition picker; set False once a style is chosen
+PREVIEW_SWITCHER = False   # shows the page-transition picker; set False once a style is chosen
 DEFAULT_VT = "morph"
 
 e = html.escape
@@ -51,6 +51,7 @@ def parse_chapters(lines):
 LECTURES = load("content/lectures.json")["lectures"]
 for L in LECTURES:
     L["yt"] = yt_id(L.get("youtube"))
+    L["chapters_raw"] = list(L.get("chapters") or [])
     L["planned"] = not L.get("chapters")
     L["chapters"] = parse_chapters(L.get("chapters") or FORMAT_CHAPTERS)
     L.pop("youtube", None)
@@ -217,17 +218,19 @@ REG = '''
       <button type="button" data-action="regtab" data-regtab="university">Represent a university</button>
     </div></div>
     <div class="p-7">
-      <form id="reg-student" data-reg-form class="space-y-4">
+      <form id="reg-student" data-reg-form data-kind="student" class="space-y-4">
         <div class="grid sm:grid-cols-2 gap-4">
-          <label class="field"><span>Full name</span><input required type="text" autocomplete="name" /></label>
-          <label class="field"><span>Email</span><input required type="email" autocomplete="email" placeholder="name@university.ac.uk" /></label>
+          <label class="field"><span>Full name</span><input required name="name" maxlength="120" type="text" autocomplete="name" /></label>
+          <label class="field"><span>Email</span><input required name="email" maxlength="200" type="email" autocomplete="email" placeholder="name@university.ac.uk" /></label>
         </div>
         <div class="grid sm:grid-cols-2 gap-4">
-          <label class="field"><span>University or organisation</span><input required type="text" /></label>
+          <label class="field"><span>University or organisation</span><input required name="org" maxlength="200" type="text" /></label>
           <label class="field"><span>I am a</span>
-            <select><option>Medical student</option><option>Physiotherapy student</option><option>Sport science or rehabilitation student</option><option>Doctor in training</option><option>Physiotherapist or allied health professional</option><option>Specialist clinician</option></select>
+            <select name="role"><option>Medical student</option><option>Physiotherapy student</option><option>Sport science or rehabilitation student</option><option>Doctor in training</option><option>Physiotherapist or allied health professional</option><option>Specialist clinician</option></select>
           </label>
         </div>
+        <label class="flex items-start gap-3 text-xs text-mute leading-relaxed"><input required name="consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#0E0E10]" /><span>I agree to iConnectSEM storing these details to contact me about the programme. You can ask us to delete them at any time.</span></label>
+        <input name="website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
         <button type="submit" class="btn-dark w-full">Register interest</button>
       </form>
       <div id="reg-university" class="hidden space-y-5">
@@ -239,12 +242,14 @@ REG = '''
           </div>
           <p id="pitch-text" class="text-sm text-mute leading-relaxed">I would like our society to join iConnectSEM, an inter-university sports medicine education programme for medical and physiotherapy students. It offers a free online specialist lecture every two months, led by Professor Waqar A. Bhatti, and an annual conference. I would act as our university representative and promote the programme locally. Would the committee support our participation?</p>
         </div>
-        <form data-reg-form class="space-y-4">
+        <form data-reg-form data-kind="university" class="space-y-4">
           <div class="grid sm:grid-cols-2 gap-4">
-            <label class="field"><span>Your name</span><input required type="text" autocomplete="name" /></label>
-            <label class="field"><span>University or society</span><input required type="text" /></label>
+            <label class="field"><span>Your name</span><input required name="name" maxlength="120" type="text" autocomplete="name" /></label>
+            <label class="field"><span>University or society</span><input required name="org" maxlength="200" type="text" /></label>
           </div>
-          <label class="field"><span>Email</span><input required type="email" autocomplete="email" /></label>
+          <label class="field"><span>Email</span><input required name="email" maxlength="200" type="email" autocomplete="email" /></label>
+        <label class="flex items-start gap-3 text-xs text-mute leading-relaxed"><input required name="consent" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#0E0E10]" /><span>I agree to iConnectSEM storing these details to contact me about the programme. You can ask us to delete them at any time.</span></label>
+        <input name="website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <button type="submit" class="btn-dark w-full">Express interest</button>
         </form>
       </div>
@@ -354,10 +359,10 @@ HOME = f'''
   </div>
 </section>
 
-<section class="py-20 sm:py-28 bg-white border-y border-ink/10">
+<section class="py-20 sm:py-28 bg-white border-y border-ink/10" id="latest-section">
   <div class="wrap">
     {sec_head("Latest lecture", "Now showing.", right='<a href="/lectures/" class="btn-line btn-sm" data-reveal>All lectures</a>')}
-    <div class="grid lg:grid-cols-12 gap-10">
+    <div class="grid lg:grid-cols-12 gap-10" id="latest-lecture">
       <div class="lg:col-span-8" data-reveal>
         <div class="lcard group">
           <div class="lcard-media rounded-2xl">{latest_media}
@@ -875,6 +880,63 @@ PAGES = [
     ("404.html", "/404", "", "Page not found | iConnectSEM", "Page not found.", NOT_FOUND, ""),
 ]
 
+ADMIN = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | iConnectSEM</title><meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-paper">
+<header class="border-b border-ink/10 bg-white"><div class="wrap h-16 flex items-center justify-between gap-4">
+  <div class="flex items-center gap-4"><a href="/" aria-label="iConnectSEM home">{BRAND}</a><span class="badge bg-ink text-white">Admin</span></div>
+  <button id="sign-out" type="button" class="hidden btn btn-sm border border-ink/15 hover:bg-ink/5">Sign out</button>
+</div></header>
+<main class="wrap py-10">
+  <section id="login" class="hidden max-w-sm mx-auto mt-16">
+    <h1 class="font-display font-semibold text-3xl tracking-tight">Admin sign in</h1>
+    <p class="mt-2 text-sm text-mute">Enter the admin password set in Cloudflare.</p>
+    <form id="login-form" class="mt-8 space-y-4">
+      <label class="field"><span>Password</span><input id="pw" type="password" autocomplete="current-password" required /></label>
+      <button class="btn-dark w-full" type="submit">Sign in</button>
+      <p id="login-msg" class="text-sm text-red-700 min-h-[1.25rem]"></p>
+    </form>
+  </section>
+  <section id="dash" class="hidden">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h1 class="font-display font-semibold text-4xl tracking-tight">Dashboard</h1>
+      <div class="seg"><button type="button" data-tab="regs" class="is-on">Registrations</button><button type="button" data-tab="lectures">Lectures</button></div>
+    </div>
+    <div id="tab-regs" class="mt-10">
+      <div class="grid grid-cols-3 max-w-xl border-y border-ink/10">
+        <div class="py-5 pr-5"><div class="kicker">Total</div><div id="n-all" class="mt-1 font-display text-3xl font-semibold">0</div></div>
+        <div class="py-5 px-5 border-l border-ink/10"><div class="kicker">Students</div><div id="n-student" class="mt-1 font-display text-3xl font-semibold">0</div></div>
+        <div class="py-5 px-5 border-l border-ink/10"><div class="kicker">Universities</div><div id="n-university" class="mt-1 font-display text-3xl font-semibold">0</div></div>
+      </div>
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2"><button class="chip is-on" data-f="all">All</button><button class="chip" data-f="student">Students</button><button class="chip" data-f="university">Universities</button>
+          <input id="q" type="search" placeholder="Search name, email or university" class="ml-1 w-64 px-4 py-1.5 rounded-full bg-white border border-ink/15 text-sm focus:outline-none focus:border-accent" /></div>
+        <div class="flex gap-2"><button id="copy-emails" type="button" class="btn btn-sm border border-ink/15 bg-white hover:bg-ink/5">Copy emails</button><a href="/api/admin/registrations?format=csv" class="btn btn-sm bg-ink text-white">Download CSV</a></div>
+      </div>
+      <div class="mt-6 overflow-x-auto rounded-2xl bg-white border border-ink/10">
+        <table class="w-full text-sm text-left"><thead class="text-xs text-mute border-b border-ink/10"><tr>
+          <th class="px-4 py-3 font-medium">Date</th><th class="px-4 py-3 font-medium">Name</th><th class="px-4 py-3 font-medium">Email</th><th class="px-4 py-3 font-medium">University or organisation</th><th class="px-4 py-3 font-medium">Role</th><th class="px-4 py-3"></th></tr></thead>
+          <tbody id="rows"></tbody></table>
+        <p id="no-rows" class="hidden p-10 text-center text-mute">No registrations yet.</p>
+      </div>
+    </div>
+    <div id="tab-lectures" class="hidden mt-10">
+      <div class="p-5 rounded-2xl bg-accentSoft text-sm leading-relaxed max-w-3xl">Upload each recording to YouTube as <strong>Unlisted</strong> (not Private: private videos cannot play on other websites) with embedding allowed. Paste its link below, paste the chapter timestamps from the YouTube description, set the status to Published and save. Changes appear on the site within a minute. The newest published lecture is featured on the home page.</div>
+      <div id="lecture-list" class="mt-8 space-y-6"></div>
+    </div>
+  </section>
+</main>
+<div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite"></div>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>
+'''
+
 if __name__ == "__main__":
     for f, path, active, title, desc, body, extra in PAGES:
         out = os.path.join(DIST, f)
@@ -883,4 +945,12 @@ if __name__ == "__main__":
             fh.write(head(title, desc, path) + header(active) + body + FOOTER + scripts(extra))
     with open(os.path.join(HERE, "app.js")) as src, open(os.path.join(DIST, "app.js"), "w") as dst:
         dst.write(src.read())
+    os.makedirs(os.path.join(DIST, "admin"), exist_ok=True)
+    with open(os.path.join(DIST, "admin", "index.html"), "w") as fh:
+        fh.write(ADMIN)
+    with open(os.path.join(HERE, "admin.js")) as src, open(os.path.join(DIST, "admin", "admin.js"), "w") as dst:
+        dst.write(src.read())
+    base = [{k: L.get(k) for k in ("id", "code", "title", "status", "date", "date_label", "speakers", "yt")} | {"chapters": L["chapters_raw"]} for L in LECTURES]
+    with open(os.path.join(DIST, "lectures.json"), "w") as fh:
+        json.dump({"lectures": base}, fh, ensure_ascii=False)
     print("built", len(PAGES), "pages · latest lecture:", LATEST["id"])

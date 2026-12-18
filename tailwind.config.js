@@ -1,5 +1,5 @@
 module.exports = {
-  content: ['./site/**/*.html', './src/app.js'],
+  content: ['./site/**/*.html', './src/app.js', './src/admin.js'],
   theme: {
     extend: {
       fontFamily: {

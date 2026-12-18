@@ -47,7 +47,7 @@
         <div class="lcard-progress" data-progress="${L.id}"><span style="width:0%"></span></div>
       </div>
       <div class="pt-4">
-        <div class="flex items-center gap-2 text-xs text-mute"><span class="font-semibold tracking-wider uppercase">${L.code}</span><span>·</span><span>${S.completed.includes(L.id) ? '<span class="text-[#1E7A46] font-semibold">Completed</span>' : pct(L.id) ? pct(L.id) + "% watched" : "60 min"}</span></div>
+        <div class="flex items-center gap-2 text-xs text-mute"><span class="font-semibold tracking-wider uppercase">${L.code}</span><span>·</span><span>${S.completed.includes(L.id) ? '<span class="text-[#1E7A46] font-semibold">Completed</span>' : pct(L.id) ? pct(L.id) + "% watched" : "60 min"}</span><span class="ml-auto">${L.status === "published" ? '<span class="badge bg-ink text-white">Watch now</span>' : '<span class="badge bg-accentSoft text-accent">Upcoming</span>'}</span></div>
         <h3 class="mt-2 font-display font-semibold text-xl tracking-tight leading-snug"><button type="button" data-action="play" data-id="${L.id}" class="text-left hover:text-accent transition">${esc(L.title)}</button></h3>
         <p class="mt-1.5 text-sm text-mute">${esc(L.focus)}</p>
       </div>
@@ -203,6 +203,53 @@
     $("t-save").classList.toggle("is-on", saved); $("t-save").setAttribute("aria-pressed", String(saved));
     $("t-save").lastElementChild.textContent = saved ? "Saved" : "Save";
     $("t-complete").classList.toggle("is-on", done); $("t-complete").textContent = done ? "Completed ✓" : "Mark complete";
+  }
+
+  // -------------------------------------------------------------------
+  // LIVE LECTURE UPDATES (YouTube links and chapters saved in /admin/)
+  // -------------------------------------------------------------------
+  function parseChapters(lines) {
+    return lines.map((ln) => { const m = ln.match(/^\s*(?:(\d+):)?(\d{1,2}):(\d{2})\s*[-–—]?\s*(.+)$/); return m ? { t: (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]), label: m[4].trim(), stamp: ln.trim().split(/\s+/)[0] } : null; }).filter(Boolean);
+  }
+  function latestLecture() {
+    const pub = LECTURES.filter((L) => L.status === "published").sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    return pub[0] || LECTURES[0];
+  }
+  function renderLatest() {
+    const box = $("latest-lecture"); if (!box) return;
+    const L = latestLecture();
+    const media = L.yt ? `<img src="https://i.ytimg.com/vi/${L.yt}/maxresdefault.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />` : ph("Video thumbnail: the newest lecture recording.", "Latest video placeholder");
+    box.innerHTML = `<div class="lg:col-span-8"><div class="lcard group"><div class="lcard-media rounded-2xl">${media}
+        <button type="button" class="absolute inset-0" data-action="play" data-id="${L.id}" aria-label="Play ${esc(L.title)}"></button>
+        <span class="lcard-play w-16 h-16 bottom-6 left-6 pointer-events-none">${ICON.play}</span>
+        <div class="lcard-progress" data-progress="${L.id}"><span style="width:0%"></span></div></div></div></div>
+      <div class="lg:col-span-4 flex flex-col">
+        <div class="text-xs font-semibold tracking-wider uppercase text-mute">${L.code} · 60 min</div>
+        <h3 class="mt-3 h3">${esc(L.title)}</h3>
+        <p class="mt-2 text-sm text-mute">${esc(L.date_label)}<br/>${esc(L.speakers)}</p>
+        <div class="mt-6 kicker">Chapters</div>
+        <ol class="mt-2">${L.chapters.slice(0, 5).map((c) => `<li><button type="button" data-action="play" data-id="${L.id}" data-at="${c.t}" class="w-full text-left py-3 border-b border-ink/10 flex gap-5 hover:text-accent transition"><span class="font-mono text-xs text-accent w-12 pt-0.5">${esc(c.stamp)}</span><span class="text-[15px]">${esc(c.label)}</span></button></li>`).join("")}</ol>
+        <button type="button" data-action="play" data-id="${L.id}" class="btn-dark mt-6 self-start">${ICON.play} Watch now</button></div>`;
+  }
+  async function loadLiveLectures() {
+    try {
+      const res = await fetch("/api/lectures", { headers: { accept: "application/json" } });
+      if (!res.ok) return;
+      const rows = (await res.json()).lectures || [];
+      if (!rows.length) return;
+      rows.forEach((r) => {
+        const L = byId(r.id); if (!L) return;
+        if (r.youtube) L.yt = r.youtube;
+        if (r.status) L.status = r.status;
+        if (r.date) L.date = r.date;
+        if (r.date_label) L.date_label = r.date_label;
+        if (r.speakers) L.speakers = r.speakers;
+        const ch = parseChapters(String(r.chapters || "").split("\n"));
+        if (ch.length) { L.chapters = ch; L.planned = false; }
+      });
+      const grid = $("library-grid"); if (grid) grid.innerHTML = LECTURES.map(cardHTML).join("");
+      renderLatest(); syncUI();
+    } catch (e) { /* keep the built-in lecture data */ }
   }
 
   // -------------------------------------------------------------------
@@ -407,9 +454,19 @@
     }
   });
   document.addEventListener("input", (e) => { if (e.target.id === "library-search") renderLibrary(); });
-  document.addEventListener("submit", (e) => {
+  document.addEventListener("submit", async (e) => {
     const form = e.target.closest("[data-reg-form]"); if (!form) return;
-    e.preventDefault(); form.reset(); closeReg(); toast("Thank you. We'll be in touch when registration opens.");
+    e.preventDefault();
+    const btn = form.querySelector("[type=submit]"); btn.disabled = true; btn.classList.add("opacity-60");
+    const fd = new FormData(form);
+    const body = { kind: form.dataset.kind, name: fd.get("name"), email: fd.get("email"), org: fd.get("org"), role: fd.get("role"), consent: fd.get("consent") === "on", website: fd.get("website") };
+    try {
+      const res = await fetch("/api/register", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Registration is temporarily unavailable. Please try again later.");
+      form.reset(); closeReg(); toast("Thank you. You're on the list and we'll be in touch.");
+    } catch (err) { toast(err.message); }
+    finally { btn.disabled = false; btn.classList.remove("opacity-60"); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if ($("theatre").classList.contains("is-open")) closeTheatre(); else closeReg(); } });
   window.addEventListener("popstate", () => { const id = location.hash.slice(1); if (byId(id)) openTheatre(id, null, false); else closeTheatre(true); });
@@ -417,7 +474,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     setVT(document.documentElement.dataset.vt || "morph");
     $$("[data-action=stream][data-s=all]").forEach((b) => b.classList.add("is-on"));
-    syncUI(); setupReveal(); setupMap(); setupWeb(); onScroll();
+    syncUI(); setupReveal(); setupMap(); setupWeb(); onScroll(); loadLiveLectures();
     const id = location.hash.slice(1); if (byId(id)) openTheatre(id, null, false);
     try { sessionStorage.removeItem("iconnectsem_dir"); } catch (e) {}
   });

@@ -255,20 +255,94 @@
     svg.addEventListener("keydown", (ev) => { const d = ev.target.closest(".map-dot"); if (d && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); selectUni(Number(d.dataset.i)); } });
     filterMap("all");
   }
+  // Specialist web: draggable, spring-linked nodes with a connections panel
   function setupWeb() {
-    const web = $("web"), data = readJSON("web-data"); if (!web || !data) return;
-    const focus = (n) => {
-      if (n == null) { web.classList.remove("is-focus"); $$(".is-hot", web).forEach((x) => x.classList.remove("is-hot")); return; }
-      const nb = new Set([n]);
-      $$(".web-edge", web).forEach((p) => { const a = +p.dataset.a, b = +p.dataset.b, hot = a === n || b === n; p.classList.toggle("is-hot", hot); if (hot) { nb.add(a); nb.add(b); } });
-      $$(".web-node", web).forEach((g) => g.classList.toggle("is-hot", nb.has(+g.dataset.n)));
-      web.classList.add("is-focus");
+    const svg = $("web"), data = readJSON("web-data"); if (!svg || !data) return;
+    const N = data.nodes.map((n, i) => Object.assign({}, n, { i, x0: n.x, y0: n.y, vx: 0, vy: 0, el: svg.querySelector(`.web-node[data-n="${i}"]`) }));
+    const E = data.edges.map(([a, b, cross]) => ({ a, b, cross, rest: Math.hypot(N[a].x - N[b].x, N[a].y - N[b].y),
+      el: svg.querySelector(`.web-edge[data-a="${a}"][data-b="${b}"]`) }));
+    const adj = N.map(() => []);
+    E.forEach((e) => { adj[e.a].push(e.b); adj[e.b].push(e.a); });
+    const kind = (n) => n.lvl === 0 ? "Network hub" : n.lvl === 1 ? "Discipline" : "Specialist role";
+    let drag = null, selected = null, raf = null, moved = false;
+
+    function draw() {
+      N.forEach((n) => n.el.setAttribute("transform", `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`));
+      E.forEach((e) => {
+        const A = N[e.a], B = N[e.b];
+        e.el.setAttribute("d", e.cross
+          ? `M${A.x.toFixed(1)},${A.y.toFixed(1)} Q${((A.x + B.x) * 0.22).toFixed(1)},${((A.y + B.y) * 0.22).toFixed(1)} ${B.x.toFixed(1)},${B.y.toFixed(1)}`
+          : `M${A.x.toFixed(1)},${A.y.toFixed(1)} L${B.x.toFixed(1)},${B.y.toFixed(1)}`);
+      });
+    }
+    function step() {
+      let energy = 0;
+      N.forEach((n) => { n.fx = (n.x0 - n.x) * 0.012; n.fy = (n.y0 - n.y) * 0.012; });           // gentle pull home
+      E.forEach((e) => {                                                                          // springs along links
+        const A = N[e.a], B = N[e.b], dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1;
+        const f = (d - e.rest) * (e.cross ? 0.004 : 0.03), ux = dx / d, uy = dy / d;
+        A.fx += f * ux; A.fy += f * uy; B.fx -= f * ux; B.fy -= f * uy;
+      });
+      for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {                // keep points apart
+        const A = N[i], B = N[j], dx = B.x - A.x, dy = B.y - A.y, d2 = dx * dx + dy * dy;
+        if (d2 < 6400 && d2 > 0.01) { const d = Math.sqrt(d2), f = (80 - d) * 0.02, ux = dx / d, uy = dy / d; A.fx -= f * ux; A.fy -= f * uy; B.fx += f * ux; B.fy += f * uy; }
+      }
+      N.forEach((n) => {
+        if (drag && drag.n === n) return;
+        n.vx = (n.vx + n.fx) * 0.82; n.vy = (n.vy + n.fy) * 0.82;
+        n.x += n.vx; n.y += n.vy; energy += Math.abs(n.vx) + Math.abs(n.vy);
+      });
+      draw();
+      raf = (drag || energy > 0.05) ? requestAnimationFrame(step) : null;
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+    const toSvg = (ev) => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+
+    function highlight(i) {
+      if (i == null) { svg.classList.remove("is-focus"); $$(".is-hot", svg).forEach((x) => x.classList.remove("is-hot")); return; }
+      const nb = new Set([i, ...adj[i]]);
+      E.forEach((e) => e.el.classList.toggle("is-hot", e.a === i || e.b === i));
+      N.forEach((n) => n.el.classList.toggle("is-hot", nb.has(n.i)));
+      svg.classList.add("is-focus");
+    }
+    function select(i) {
+      selected = i; highlight(i);
+      const card = $("web-card");
+      if (i == null) { card.innerHTML = '<div class="kicker">Explore the web</div><p class="mt-3 text-mute leading-relaxed">Drag any point to see how the team pulls together. Click a discipline or role to list its connections, then click a connection to follow it.</p>'; return; }
+      const n = N[i], links = adj[i].map((j) => N[j]).sort((a, b) => a.lvl - b.lvl || a.name.localeCompare(b.name));
+      card.innerHTML = `<div class="kicker">${kind(n)}${n.lvl === 2 ? " · " + esc(n.group) : ""}</div>
+        <h3 class="mt-2 font-display font-semibold text-2xl tracking-tight">${esc(n.name)}</h3>
+        ${n.lvl === 2 ? '<p class="mt-2 text-sm text-mute">Faculty member to be confirmed.</p>' : ""}
+        <div class="mt-6 kicker">${links.length} connection${links.length === 1 ? "" : "s"}</div>
+        <div class="mt-3 flex flex-wrap gap-2">${links.map((m) => `<button type="button" class="chip" data-action="web-go" data-n="${m.i}">${esc(m.name)}</button>`).join("")}</div>`;
+    }
+
+    svg.addEventListener("pointerdown", (ev) => {
+      const g = ev.target.closest(".web-node"); if (!g) return;
+      const n = N[+g.dataset.n], p = toSvg(ev);
+      drag = { n, dx: n.x - p.x, dy: n.y - p.y, sx: ev.clientX, sy: ev.clientY }; moved = false;
+      g.setPointerCapture(ev.pointerId); svg.classList.add("is-dragging"); highlight(n.i); kick();
+    });
+    svg.addEventListener("pointermove", (ev) => {
+      if (!drag) { const g = ev.target.closest(".web-node"); if (selected == null) highlight(g ? +g.dataset.n : null); return; }
+      if (Math.abs(ev.clientX - drag.sx) + Math.abs(ev.clientY - drag.sy) > 4) moved = true;
+      const p = toSvg(ev); drag.n.x = Math.max(-460, Math.min(460, p.x + drag.dx)); drag.n.y = Math.max(-390, Math.min(390, p.y + drag.dy)); drag.n.vx = drag.n.vy = 0; kick();
+    });
+    const end = () => {
+      if (!drag) return;
+      const n = drag.n; drag = null; svg.classList.remove("is-dragging");
+      if (!moved) select(selected === n.i ? null : n.i); else highlight(selected);
+      kick();
     };
-    web.addEventListener("mouseover", (ev) => { const g = ev.target.closest(".web-node"); focus(g ? +g.dataset.n : null); });
-    web.addEventListener("mouseleave", () => focus(null));
-    web.addEventListener("focusin", (ev) => { const g = ev.target.closest(".web-node"); if (g) focus(+g.dataset.n); });
-    web.addEventListener("focusout", () => focus(null));
-    web.addEventListener("click", (ev) => { const g = ev.target.closest(".web-node"); focus(g ? +g.dataset.n : null); });
+    svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+    svg.addEventListener("pointerleave", () => { if (!drag && selected == null) highlight(null); });
+    svg.addEventListener("click", (ev) => { if (!ev.target.closest(".web-node") && !moved) select(null); });
+    svg.addEventListener("keydown", (ev) => { const g = ev.target.closest(".web-node"); if (g && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); select(+g.dataset.n); } });
+    document.addEventListener("click", (ev) => {
+      const go = ev.target.closest("[data-action=web-go]"); if (go) { const i = +go.dataset.n; select(i); N[i].vx += (Math.random() - 0.5) * 8; N[i].vy += (Math.random() - 0.5) * 8; kick(); }
+      if (ev.target.closest("[data-action=web-reset]")) { N.forEach((n) => { n.vx += (n.x0 - n.x) * 0.15; n.vy += (n.y0 - n.y) * 0.15; }); select(null); kick(); }
+    });
+    draw();
   }
 
   // -------------------------------------------------------------------

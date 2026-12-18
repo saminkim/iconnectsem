@@ -158,7 +158,9 @@ html[data-vt="morph"] [data-vt-name="branch-network"] { view-transition-name: br
   .map-dot { cursor: pointer; transition: r 300ms cubic-bezier(.16,1,.3,1), opacity 300ms, fill 300ms; }
   .map-dot.is-dim { opacity: .14; }
   .map-dot.is-sel { stroke: #0E0E10; stroke-width: 2; }
-  .web-node { cursor: pointer; }
+  .web-node { cursor: grab; touch-action: none; outline: none; }
+  .web.is-dragging, .web.is-dragging .web-node { cursor: grabbing; }
+  .web-node:focus-visible circle:last-of-type { stroke: #2F6FE0; stroke-width: 3; }
   .web-edge { transition: stroke-opacity 300ms, stroke 300ms, stroke-width 300ms; }
   .web.is-focus .web-edge { stroke-opacity: .06; }
   .web.is-focus .web-edge.is-hot { stroke-opacity: .9; stroke: #2F6FE0; stroke-width: 1.6; }

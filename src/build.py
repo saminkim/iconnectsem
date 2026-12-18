@@ -156,7 +156,7 @@ FOOTER = f'''
       </div>
     </div>
     <div class="mt-16 pt-6 border-t border-ink/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-dim">
-      <p class="max-w-2xl leading-relaxed">iConnectSEM is a proposed programme. Faculty, partners, dates and prices shown are placeholders subject to confirmation. Clinical images used in teaching are anonymised.</p>
+      <p class="max-w-2xl leading-relaxed">iConnectSEM is a proposed programme. Faculty, partners and dates shown are placeholders subject to confirmation. Clinical images used in teaching are anonymised.</p>
       <p class="shrink-0">© 2026 iConnectSEM</p>
     </div>
   </div>
@@ -390,13 +390,6 @@ HOME = f'''
   </div>
 </section>
 
-<section class="pb-24 sm:pb-32">
-  <div class="wrap">
-    {sec_head("Year one curriculum", "Overuse injuries, joint by joint.", right='<div class="hidden md:flex gap-2" data-reveal><button type="button" class="icon-btn" data-action="rail" data-dir="-1" aria-label="Previous">←</button><button type="button" class="icon-btn" data-action="rail" data-dir="1" aria-label="Next">→</button></div>')}
-    <div id="rail" class="rail">{"".join(lcard(x) for x in LECTURES)}</div>
-  </div>
-</section>
-
 <section class="py-24 sm:py-32 bg-white border-y border-ink/10">
   <div class="wrap grid md:grid-cols-2 gap-14">
     <div data-reveal>
@@ -540,9 +533,9 @@ AUDIENCE = ["Medical students", "Physiotherapy students", "Sport science and reh
             "GPs with an interest in sport", "Sport and exercise medicine physicians", "Musculoskeletal radiologists", "Orthopaedic surgeons",
             "Physiotherapists", "Sports rehabilitators and sports scientists"]
 FAQ = [("Who can attend?", "All healthcare professionals and students with an interest in sport and exercise medicine."),
-       ("When will tickets go on sale?", "Registration opens once the date and venue are confirmed. Register your interest to be told first."),
+       ("When will registration open?", "Registration opens once the date and venue are confirmed. Register your interest to be told first."),
        ("Will the conference carry CPD?", "CPD accreditation will be applied for. Details to be confirmed."),
-       ("Is lunch included?", "Refreshments and lunch are planned to be included in all ticket types. To be confirmed."),
+       ("Is lunch included?", "Refreshments and lunch are planned to be provided. To be confirmed."),
        ("Will sessions be recorded?", "Selected keynotes may be recorded and added to the lecture library for members. To be confirmed."),
        ("Is the venue accessible?", "We will choose a fully accessible venue and publish access information with the venue details."),
        ("How can my organisation sponsor or exhibit?", "Sponsorship and exhibition packages will be available. Sponsors have no influence on educational content.")]
@@ -637,17 +630,6 @@ CONFERENCE = f'''
   </div>
 </section>
 
-<section class="py-20 sm:py-28">
-  <div class="wrap">
-    {sec_head("Tickets", "Registration.", "Indicative pricing only. Final fees will be confirmed with the venue and sponsors. Student places will be free or subsidised wherever possible.")}
-    <div class="grid md:grid-cols-3 gap-6" data-reveal>
-      <div class="p-8 rounded-2xl bg-white border border-ink/10"><div class="kicker">Students</div><div class="mt-4 font-display font-semibold text-4xl">£0–£25</div><p class="mt-3 text-sm text-mute">Medical, physiotherapy, sport science and rehabilitation students.</p><span class="tbc mt-5">Indicative</span></div>
-      <div class="p-8 rounded-2xl bg-white border border-ink/10"><div class="kicker">Clinicians in training</div><div class="mt-4 font-display font-semibold text-4xl">£60</div><p class="mt-3 text-sm text-mute">Foundation and specialty doctors, early-career physiotherapists and AHPs.</p><span class="tbc mt-5">Indicative</span></div>
-      <div class="p-8 rounded-2xl bg-white border border-ink/10"><div class="kicker">Consultants and senior clinicians</div><div class="mt-4 font-display font-semibold text-4xl">£120</div><p class="mt-3 text-sm text-mute">Including networking reception.</p><span class="tbc mt-5">Indicative</span></div>
-    </div>
-  </div>
-</section>
-
 <section class="py-20 sm:py-28 bg-white border-y border-ink/10">
   <div class="wrap">
     {sec_head("Partners", "Sponsors and exhibitors.", "Sponsorship helps keep student places free or affordable. Sponsors have no influence on educational content, clinical recommendations or faculty independence.")}
@@ -667,7 +649,7 @@ CONFERENCE = f'''
 <section class="py-28 sm:py-36 bg-ink text-white text-center">
   <div class="wrap">
     <h2 class="h2" data-reveal>Book your place.</h2>
-    <p class="mt-5 text-lg text-white/60 max-w-md mx-auto" data-reveal style="--d:80ms">Registration opens once details are confirmed. Register your interest to hear first about dates, early-bird places and keynote announcements.</p>
+    <p class="mt-5 text-lg text-white/60 max-w-md mx-auto" data-reveal style="--d:80ms">Registration opens once details are confirmed. Register your interest to hear first about dates and keynote announcements.</p>
     <div class="mt-10" data-reveal style="--d:160ms"><button type="button" data-action="join" data-tab="student" class="btn bg-white text-ink px-6 py-3.5 hover:scale-[1.02]">Register interest</button></div>
   </div>
 </section>
@@ -721,37 +703,30 @@ edges += CROSS
 nid = {n: i for i, n in enumerate(nodes)}
 
 
-def edge_path(a, b):
-    (x1, y1, _), (x2, y2, _) = nodes[a], nodes[b]
-    if (a, b) in CROSS:
-        return f"M{x1:.1f},{y1:.1f} Q{(x1 + x2) * .22:.1f},{(y1 + y2) * .22:.1f} {x2:.1f},{y2:.1f}"
-    return f"M{x1:.1f},{y1:.1f} L{x2:.1f},{y2:.1f}"
-
-
-web_edges = "".join(f'<path class="web-edge" data-a="{nid[a]}" data-b="{nid[b]}" d="{edge_path(a, b)}" fill="none" stroke="#0E0E10" stroke-opacity="{.35 if (a, b) not in CROSS else .14}" stroke-width="1"/>' for a, b in edges)
-
-
 def web_node(name):
     x, y, lvl = nodes[name]
     i = nid[name]
+    head = f'<g class="web-node" data-n="{i}" transform="translate({x:.1f},{y:.1f})" tabindex="0" role="button" aria-label="{e(name)}">'
     if lvl == 0:
-        return f'<g class="web-node" data-n="{i}" tabindex="0"><circle cx="0" cy="0" r="46" fill="#0E0E10"/><text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">iConnectSEM</text></g>'
+        return head + '<circle r="46" fill="#0E0E10"/><text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">iConnectSEM</text></g>'
     ang = math.atan2(y, x)
-    if lvl == 1:
-        return f'<g class="web-node" data-n="{i}" tabindex="0"><circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="#2F6FE0"/><text x="{x + 14 * math.cos(ang):.1f}" y="{y + 14 * math.sin(ang) + 4:.1f}" text-anchor="{"start" if math.cos(ang) > .2 else "end" if math.cos(ang) < -.2 else "middle"}" font-size="12.5" font-weight="650" fill="#0E0E10">{e(name)}</text></g>'
     c, s_ = math.cos(ang), math.sin(ang)
+    if lvl == 1:
+        anchor = "start" if c > .2 else "end" if c < -.2 else "middle"
+        return head + f'<circle r="16" fill="transparent"/><circle r="9" fill="#2F6FE0"/><text x="{14 * c:.1f}" y="{14 * s_ + 4:.1f}" text-anchor="{anchor}" font-size="12.5" font-weight="650" fill="#0E0E10">{e(name)}</text></g>'
     anchor = "start" if c > .15 else "end" if c < -.15 else "middle"
-    tx = x + 12 * c
-    if s_ < -.75:      # top: stack label above the node
-        ly, ty = y - 26, y - 13
-    elif s_ > .75:     # bottom: stack label below the node
-        ly, ty = y + 22, y + 35
+    tx = 12 * c
+    if s_ < -.75:
+        ly, ty = -26, -13
+    elif s_ > .75:
+        ly, ty = 22, 35
     else:
-        ly, ty = y + 4, y + 17
-    return f'<g class="web-node" data-n="{i}" tabindex="0"><circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="#fff" stroke="#0E0E10" stroke-width="1.5"/><text x="{tx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-size="11.5" fill="#5E5E66">{e(name)}</text><text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" font-size="9.5" fill="#2F6FE0" font-weight="700">TBC</text></g>'
+        ly, ty = 4, 17
+    return head + f'<circle r="14" fill="transparent"/><circle r="6" fill="#fff" stroke="#0E0E10" stroke-width="1.5"/><text x="{tx:.1f}" y="{ly}" text-anchor="{anchor}" font-size="11.5" fill="#5E5E66">{e(name)}</text><text x="{tx:.1f}" y="{ty}" text-anchor="{anchor}" font-size="9.5" fill="#2F6FE0" font-weight="700">TBC</text></g>'
 
 
-WEB_SVG = f'<svg viewBox="-470 -400 940 800" class="w-full h-auto web" id="web" aria-label="Network of specialist disciplines">{web_edges}{"".join(web_node(n) for n in nodes)}</svg>'
+web_edges = "".join(f'<path class="web-edge" data-a="{nid[a]}" data-b="{nid[b]}" fill="none" stroke="#0E0E10" stroke-opacity="{.14 if (a, b) in CROSS else .35}" stroke-width="1"/>' for a, b in edges)
+WEB_SVG = f'<svg viewBox="-470 -400 940 800" class="w-full h-auto web select-none" id="web" aria-label="Interactive network of specialist disciplines">{web_edges}{"".join(web_node(n) for n in nodes)}</svg>'
 
 LEADERS = [("Professor Waqar A. Bhatti", "FRCS (Ed), FRCR", "Founder and Programme Director", "Programme lead and educational reviewer. Consultant musculoskeletal and sports radiologist."),
            ("Dr Sam Kim", "", "Conference Programme Reviewer", "Reviews the annual conference programme with the leadership and student representatives."),
@@ -807,8 +782,22 @@ NETWORK = page_top("Network", "A national network for sports medicine education.
 
 <section class="py-20 sm:py-28">
   <div class="wrap">
-    {sec_head("Specialist web", "Every lecture, a multidisciplinary team.", "How the specialties behind iConnectSEM connect. Hover or tap a discipline or role to trace its links. Named faculty will appear here once confirmed.")}
-    <div class="max-w-5xl mx-auto" data-reveal>{WEB_SVG}</div>
+    {sec_head("Specialist web", "Every lecture, a multidisciplinary team.", "Drag any point to pull the web, and click it to see who it connects with. Named faculty will appear here once confirmed.")}
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-8 relative rounded-2xl bg-white border border-ink/10 p-2 sm:p-4" data-reveal>{WEB_SVG}
+        <button type="button" data-action="web-reset" class="absolute top-4 right-4 btn btn-sm border border-ink/15 bg-white hover:bg-ink/5">Reset</button></div>
+      <div class="lg:col-span-4 lg:sticky lg:top-28" data-reveal style="--d:120ms">
+        <div id="web-card" class="p-7 rounded-2xl bg-white border border-ink/10">
+          <div class="kicker">Explore the web</div>
+          <p class="mt-3 text-mute leading-relaxed">Drag any point to see how the team pulls together. Click a discipline or role to list its connections, then click a connection to follow it.</p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-mute">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-accent"></span>Discipline</span>
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full border-[1.5px] border-ink bg-white"></span>Specialist role (TBC)</span>
+          <span class="inline-flex items-center gap-2"><span class="w-5 border-t border-ink/30"></span>Team link</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -857,7 +846,10 @@ NETWORK = page_top("Network", "A national network for sports medicine education.
 </section>
 '''
 MAP_DATA = '<script id="map-data" type="application/json">' + json.dumps([{k: u.get(k) for k in ("name", "city", "med", "physio", "sport", "rehab", "rep", "x", "y")} for u in MAP["universities"]], ensure_ascii=False).replace("</", "<\\/") + "</script>"
-WEB_DATA = '<script id="web-data" type="application/json">' + json.dumps({"edges": [[nid[a], nid[b]] for a, b in edges], "names": list(nodes)}) + "</script>"
+WEB_DATA = '<script id="web-data" type="application/json">' + json.dumps({
+    "nodes": [{"name": n, "x": round(nodes[n][0], 1), "y": round(nodes[n][1], 1), "lvl": nodes[n][2],
+               "group": next((d for d, roles in WEB if n == d or n in roles), "")} for n in nodes],
+    "edges": [[nid[a], nid[b], 1 if (a, b) in CROSS else 0] for a, b in edges]}) + "</script>"
 
 NOT_FOUND = '''
 <section class="min-h-[80vh] flex items-center">

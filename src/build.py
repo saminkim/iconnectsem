@@ -95,7 +95,7 @@ def head(title, desc, path):
   <meta name="twitter:card" content="summary" />
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=__ASSET_V__" />
   <script>(function(d){{d.classList.replace("no-js","js");try{{var v=localStorage.getItem("iconnectsem_vt");if(v)d.dataset.vt=v;var r=sessionStorage.getItem("iconnectsem_dir");if(r)d.dataset.dir=r;}}catch(e){{}}}})(document.documentElement)</script>
 </head>
 <body>
@@ -276,7 +276,7 @@ def scripts(extra=""):
     data = json.dumps({"lectures": LECTURES}, ensure_ascii=False).replace("</", "<\\/")
     return f'''{THEATRE}{REG}{SWITCHER if PREVIEW_SWITCHER else ""}
 <script id="site-data" type="application/json">{data}</script>{extra}
-<script src="/app.js" defer></script>
+<script src="/app.js?v=__ASSET_V__" defer></script>
 </body>
 </html>
 '''
@@ -970,7 +970,7 @@ ADMIN = f'''<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin | iConnectSEM</title><meta name="robots" content="noindex, nofollow" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="stylesheet" href="/styles.css?v=__ASSET_V__" />
 </head>
 <body class="bg-paper">
 <header class="border-b border-ink/10 bg-white"><div class="wrap h-16 flex items-center justify-between gap-4">
@@ -1017,7 +1017,7 @@ ADMIN = f'''<!DOCTYPE html>
   </section>
 </main>
 <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] flex flex-col items-center gap-2 pointer-events-none" aria-live="polite"></div>
-<script src="/admin/admin.js" defer></script>
+<script src="/admin/admin.js?v=__ASSET_V__" defer></script>
 </body>
 </html>
 '''

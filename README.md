@@ -4,7 +4,7 @@ Website for iConnectSEM, the inter-university sports medicine education programm
 
 ## How it is published
 
-Cloudflare Pages watches the `main` branch of this repository. Every push to `main` publishes the contents of the `site/` folder automatically (no build step runs on Cloudflare).
+Cloudflare Pages (project `iconnect`) watches the `main` branch of this repository. Build command: none. Build output directory: `site`. Every push to `main` publishes the contents of the `site/` folder automatically (no build step runs on Cloudflare).
 
 ## Editing
 
